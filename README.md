@@ -128,7 +128,7 @@ toroid-fyi/
 - `play/` — **live research preview**, single-file prototype, play tokens only.
 - `matrix/` — **archive**, v1 (March 2026), precursor to the Catalysis Toroid;
   Circulatory Pressure Architectures paper (docx + summary PDF) lives here.
-- `index.html` — live; the ring of nine forms. `landing/` retired 2026-10-02 (301 → `/`).
+- `index.html` — live; the ring of ten forms. `landing/` retired 2026-10-02 (301 → `/`).
 
 ## Citation
 
