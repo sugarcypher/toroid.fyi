@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>TOROID — a system of forms</title>
-<meta name="description" content="Nine forms for seeing how a system's load-bearing layer is attacked and its value extracted — and how the seeing is attacked in turn. © ThinkWell Labs." />
+<meta name="description" content="Ten forms for seeing how a system's load-bearing layer is attacked and its value extracted — and how the seeing is attacked in turn. © ThinkWell Labs." />
 <meta property="og:title" content="TOROID — a system of forms · toroid.fyi" />
-<meta property="og:description" content="Nine forms for seeing one thing: how a system's load-bearing layer is attacked, its value quietly extracted, and the means of seeing cut." />
+<meta property="og:description" content="Ten forms for seeing one thing: how a system's load-bearing layer is attacked, its value quietly extracted, and the means of seeing cut." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://toroid.fyi/" />
 <meta name="theme-color" content="#111214" />
@@ -77,6 +77,7 @@
   #fallback a { color:var(--fg); text-decoration:none; letter-spacing:0.1em; opacity:0.85; }
   #fallback a:hover { opacity:1; }
 
+  @media (max-height:520px) and (orientation:landscape){ .gate{ width:140px; } .gate .gname{ font-size:11px; letter-spacing:0.12em; } .gate .gsub{ display:none; } .overlay .intro{ display:none; } }
   @media (max-width:700px){ .gate{ width:150px; } .gate .gname{ font-size:12.5px; } .gate .gsub{ display:none; } .overlay .intro{ font-size:13px; } }
 
   /* Static instruments index — visually hidden while the WebGL ring is live; revealed by <noscript> */
@@ -89,7 +90,7 @@
 <div class="overlay" id="overlay">
   <div class="title">TOROID</div>
   <div class="subtitle">A System of Forms</div>
-  <p class="intro">Nine forms for seeing one thing: how a system's <b>load-bearing layer</b> — the people and functions a society runs on — is attacked, and its value quietly extracted. Each form is one measurement, some to operate and some to read; the ring runs in the order the work is done — <b>observe, name, measure, predict, check, correct</b>. <b>Why it matters:</b> the damage is real and ongoing; here it is documented from public sources and measured — interpretation offered as such, not allegation.</p>
+  <p class="intro">Ten forms for seeing one thing: how a system's <b>load-bearing layer</b> — the people and functions a society runs on — is attacked, and its value quietly extracted. Each form is one measurement, some to operate and some to read; the ring runs in the order the work is done — <b>observe, name, measure, predict, check, correct</b>. <b>Why it matters:</b> the damage is real and ongoing; here it is documented from public sources and measured — interpretation offered as such, not allegation.</p>
   <div class="hint" id="hint">click to enter the instrument ring</div>
 </div>
 
@@ -104,6 +105,7 @@
     <li><a href="/removal/">The Removal Economy — Extraction Toroid</a> (observe and measure: one loop, six stations)</li>
     <li><a href="/sabbot/">Obfuscratic Sabbotarchy — the Deception Arcane</a> (measure: the engineered-incompetence index)</li>
     <li><a href="/play/">Sches — playable commitment substrate</a> (predict: the generator, as play)</li>
+    <li><a href="/cost/">The Real Cost of Governance Without Representation — companion ledger</a> (check: the report's arithmetic run on the variable it leaves out)</li>
     <li><a href="/cycles/">The Two Cycles — meta-instrument</a> (correct: how the forms fit, and where the gaps are)</li>
     <li><a href="/system/">The System — papers · terminology · method · legal</a></li>
   </ol>
@@ -145,6 +147,7 @@ const RING = [
   { name:'The Removal Economy',    sub:'Extraction Toroid · measure one loop', href:'/removal/',    color:0xf2766b },
   { name:'Obfuscratic Sabbotarchy',sub:'Deception Arcane · measure',        href:'/sabbot/',          color:0xc6b2ff },
   { name:'Sches',                  sub:'Commitment substrate · predict', href:'/play/',      color:0xf4c485 },
+  { name:'The Real Cost',          sub:'Companion ledger · check',          href:'/cost/',            color:0x6fa8ff },
   { name:'The Two Cycles',         sub:'Meta-instrument · how the forms fit', href:'/cycles/',        color:0xffe66d },
 ];
 const CENTER = { name:'The System', sub:'Papers · terminology · method · legal', href:'/system/', color:0xcfd3d7 };
@@ -178,18 +181,22 @@ mainTorus.userData.cfg = CENTER;
 torusGroup.add(mainTorus);
 
 const toroids = [];
-const RING_RADIUS=2.65, RING_SCALE=0.48, CENTER_SCALE=0.74;
+const RING_RADIUS=2.9, RING_SCALE=0.48, CENTER_SCALE=0.74;
 // Camera distance that keeps the whole ring on screen. Landscape fits at 8.3; portrait (phones,
 // tablets held upright) is width-limited, so the distance grows until the ring's full width fits.
-// On portrait screens the ring becomes a tall ellipse (K.x < 1 < K.y) so nine gates use the height
+// On portrait screens the ring becomes a tall ellipse (K.x < 1 < K.y) so the gates use the height
 // instead of crowding the width.
 function ringK(){ return camera.aspect<0.8 ? {x:0.62,y:1.4} : {x:1,y:1}; }
 const portrait=()=>camera.aspect<0.8;
 // portrait also shrinks the forms so nine of them clear each other and the centre
 function gateScale(){ return portrait()?0.40:RING_SCALE; }
 function centreScale(){ return portrait()?0.55:CENTER_SCALE; }
+// The margins hold the forms AND their labels, which sit outward of each form: the camera
+// pulls back far enough during the emanation that every gate and its name land on screen.
 function fitZ(){ const K=ringK(); const t=Math.tan(THREE.MathUtils.degToRad(camera.fov)/2);
-  const zW=(RING_RADIUS*K.x+0.95)/(t*camera.aspect), zH=(RING_RADIUS*K.y+0.9)/t; return Math.max(8.3, zW, zH); }
+  const short=innerHeight<520 && !portrait();
+  const padW=portrait()?0.75:1.9, padH=portrait()?1.25:(short?2.3:1.55);
+  const zW=(RING_RADIUS*K.x+padW)/(t*camera.aspect), zH=(RING_RADIUS*K.y+padH)/t; return Math.max(9.0, zW, zH); }
 let ringLine=null;   // the faint closed line through the gates — the ring read as a cycle
 
 let state='idle', rotationSpeed=0.30, progress=0, pauseTimer=0;
@@ -276,10 +283,16 @@ addEventListener('pageshow',(e)=>{
 });
 
 const _v=new THREE.Vector3();
-function project(obj,outward){
+function project(obj,outward,i){
   obj.getWorldPosition(_v);
   if (outward){
-    if (innerWidth<520){ _v.y-=0.78; }   // phones: the name sits under its form, never beside it
+    if (innerWidth<520){
+      // phones: the name sits under its form, never beside it — except the top gate, whose name
+      // sits above it (under it would land on its neighbours), and the lower gates, whose names
+      // lean outward so the pair at the foot of the ring don't collide
+      const a=(Math.PI/2)-(i/N)*Math.PI*2, sy=Math.sin(a), sx=Math.cos(a);
+      if (sy>0.95) _v.y+=0.72; else { _v.y-=0.72; if (sy<-0.3) _v.x+=Math.sign(sx)*0.45; }
+    }
     else { const len=Math.hypot(_v.x,_v.y)||1; _v.x+=(_v.x/len)*0.6; _v.y+=(_v.y/len)*0.6; } }
   _v.project(camera);
   return { x:(_v.x*0.5+0.5)*innerWidth, y:(-_v.y*0.5+0.5)*innerHeight, z:_v.z };
@@ -289,7 +302,7 @@ function clampX(x){ const MX=innerWidth<700?78:110; return Math.max(MX, Math.min
 function clampY(y){ return Math.max(LBL_MY, Math.min(innerHeight-LBL_MY, y)); }
 function placeLabels(){
   toroids.forEach((m,i)=>{ const a=labelMap.get(RING[i]); if(!a)return;
-    const p=project(m,true); a.style.left=clampX(p.x)+'px'; a.style.top=clampY(p.y)+'px'; a.style.opacity=p.z>1?0:1; });
+    const p=project(m,true,i); a.style.left=clampX(p.x)+'px'; a.style.top=clampY(p.y)+'px'; a.style.opacity=p.z>1?0:1; });
   const c=labelMap.get(CENTER); if(c){ const p=project(mainTorus,false); c.style.left=clampX(p.x)+'px'; c.style.top=clampY(p.y)+'px'; }
 }
 
