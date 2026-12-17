@@ -63,6 +63,8 @@
   .gate.center .gname { letter-spacing:0.24em; }
   .gate:hover .gname, .gate:focus-visible .gname { text-shadow:0 1px 2px #05060a, 0 0 8px rgba(5,6,10,.95), 0 0 20px var(--gc,#fff); }
   .gate:hover, .gate:focus-visible { outline:none; transform:translate(-50%,-50%) scale(1.05); }
+  /* the names are drawn in the scene; these links stay for keyboard and screen readers */
+  #labels .gate { opacity:0 !important; pointer-events:none !important; }
 
   /* bottom-corner: persistent copyright + legal */
   .footmark {
@@ -218,7 +220,8 @@ let leaving=false, tosOpen=false;
 const clock=new THREE.Clock();
 const raycaster=new THREE.Raycaster();
 const mouse=new THREE.Vector2(-2,-2);
-let hoverLock=null, hoverTimer=0;
+let hoverLock=null, hoverTimer=0;      // hoverLock: the gate (cfg) under the pointer
+let tapped=null, focused=null, selected=null, lastPointer='mouse';
 
 const overlay=document.getElementById('overlay');
 const labelHost=document.getElementById('labels');
@@ -233,6 +236,8 @@ ALL.forEach((cfg) => {
   a.innerHTML=`<span class="gname">${cfg.name}</span>`;
   a.title=KINDS[cfg.kind].label+' · '+KINDS[cfg.kind].gloss;
   a.addEventListener('click',(e)=>{ e.preventDefault(); descend(cfg); });
+  a.addEventListener('focus',()=>{ focused=cfg; });
+  a.addEventListener('blur',()=>{ if (focused===cfg) focused=null; });
   labelHost.appendChild(a); labelMap.set(cfg,a);
 });
 
@@ -249,6 +254,83 @@ addEventListener('twl-tos-agreed',()=>{ tosOpen=false; });   // now the intro sh
 
 function begin(){ if (state!=='idle'||tosOpen) return; state='slowing'; overlay.style.opacity=0; }
 
+// ---- names in the scene -------------------------------------------------------------
+// Each name is a thin plane threaded through its torus, turned so one side passes in front
+// of the tube and the other behind it: the form hides part of the word, so the word sits in
+// the same space the forms do. Hover, keyboard focus or one tap draws the name out sideways
+// into open space, facing the viewer; a click, or a second tap, opens the gate.
+const LINE_H=0.17, THREAD_Y=0.42;
+const names=new Map();                       // cfg -> { mesh, w, h, e }
+const hitDiscs=[];                           // invisible discs: a gate answers across its hole too
+const smooth=t=>t*t*(3-2*t);
+function splitName(n){ if (n.length<=14) return [n]; const mid=n.length/2; let b=-1;
+  for (let i=0;i<n.length;i++) if (n[i]===' ' && (b<0 || Math.abs(i-mid)<Math.abs(b-mid))) b=i;
+  return b<0?[n]:[n.slice(0,b),n.slice(b+1)]; }
+function drawName(cfg){
+  const lines=splitName(cfg.name.toUpperCase());
+  const PX=96, pad=30, track=0.16*PX, lh=PX*1.2;
+  const fam=(getComputedStyle(document.documentElement).getPropertyValue('--ui')||'system-ui').trim();
+  const font=`500 ${PX}px ${fam}`;
+  const c=document.createElement('canvas'); let ctx=c.getContext('2d'); ctx.font=font;
+  const widthOf=t=>{ let w=0; for (const ch of t) w+=ctx.measureText(ch).width+track; return w-track; };
+  const W=Math.ceil(Math.max(...lines.map(widthOf))+pad*2), H=Math.ceil(lh*lines.length+pad*2);
+  c.width=W; c.height=H; ctx=c.getContext('2d'); ctx.font=font; ctx.textBaseline='middle';
+  const hex='#'+cfg.color.toString(16).padStart(6,'0');
+  lines.forEach((t,li)=>{ let x=(W-widthOf(t))/2; const y=pad+lh*(li+0.5);
+    for (const ch of t){
+      ctx.shadowColor='rgba(5,6,10,0.95)'; ctx.shadowBlur=22; ctx.fillStyle=hex; ctx.fillText(ch,x,y);
+      ctx.shadowBlur=0; ctx.fillText(ch,x,y); x+=ctx.measureText(ch).width+track; } });
+  const tex=new THREE.CanvasTexture(c); tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  return { tex, w:W/lh*LINE_H, h:H/lh*LINE_H };
+}
+function makeNames(){
+  ALL.forEach(cfg=>{
+    const d=drawName(cfg);
+    const mat=new THREE.MeshBasicMaterial({ map:d.tex, transparent:true, opacity:0, depthWrite:false, side:THREE.DoubleSide });
+    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(d.w,d.h), mat);
+    mesh.userData.cfg=cfg; mesh.renderOrder=2; torusGroup.add(mesh);
+    names.set(cfg,{ mesh, w:d.w, h:d.h, e:0 });
+  });
+  // redraw once the display font has loaded, so the canvas uses it
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ names.forEach((n,cfg)=>{
+    const d=drawName(cfg); n.mesh.material.map.dispose(); n.mesh.material.map=d.tex; n.mesh.material.needsUpdate=true;
+    n.mesh.geometry.dispose(); n.mesh.geometry=new THREE.PlaneGeometry(d.w,d.h); n.w=d.w; n.h=d.h; }); });
+}
+const meshOf=cfg=>cfg===CENTER?mainTorus:toroids[RING.indexOf(cfg)];
+const _p=new THREE.Vector3();
+function updateNames(delta, show){
+  const k=reduceMotion?1:Math.min(1,delta*6.5);
+  const t=Math.tan(THREE.MathUtils.degToRad(camera.fov)/2);
+  names.forEach((n,cfg)=>{
+    const m=meshOf(cfg); if (!m) return;
+    const isC=cfg===CENTER, sc=isC?centreScale():gateScale();
+    n.e+=(((show&&cfg===selected)?1:0)-n.e)*k;
+    const e=smooth(Math.max(0,Math.min(1,n.e)));
+    // rest: threaded through the hole, at the form's own scale
+    const sRest=isC?sc/CENTER_SCALE*1.2:sc/RING_SCALE;
+    // out: in open space beside the form, facing the viewer, large enough to read
+    const zOut=isC?1.8:1.2, dist=camera.position.z-zOut;
+    const ppu=innerHeight/(2*dist*t);
+    const sOut=Math.max(sRest*1.12, (innerWidth<520?17:20)/(LINE_H*ppu));
+    const dir=isC?0:(m.position.x>-0.05?1:-1);
+    let xOut=m.position.x+dir*(1.3*m.scale.x+n.w*sOut/2+0.08);
+    const maxX=dist*t*camera.aspect-n.w*sOut/2-0.12;
+    xOut=Math.max(-maxX,Math.min(maxX,xOut));
+    let yOut=isC?m.position.y-0.15:m.position.y;
+    const maxY=dist*t-n.h*sOut/2-0.1; yOut=Math.max(-maxY,Math.min(maxY,yOut));
+    n.mesh.position.set(m.position.x+(xOut-m.position.x)*e, m.position.y+(yOut-m.position.y)*e, m.position.z+(zOut-m.position.z)*e);
+    n.mesh.rotation.set(-torusGroup.rotation.x*e, THREAD_Y*(1-e), 0);
+    n.mesh.scale.setScalar(sRest+(sOut-sRest)*e);
+    const op=n.mesh.material.opacity; n.mesh.material.opacity=op+((show?1:0)-op)*Math.min(1,delta*(reduceMotion?60:3));
+  });
+}
+function pick(){
+  raycaster.setFromCamera(mouse,camera);
+  const named=[...names.values()].filter(n=>n.mesh.material.opacity>0.5).map(n=>n.mesh);
+  const hit=raycaster.intersectObjects([...named,...hitDiscs])[0];
+  return hit?hit.object.userData.cfg:null;
+}
+
 function makeClones(){
   for (let i=0;i<N;i++){
     const m=mainTorus.clone(); m.material=baseMat.clone(); m.userData.cfg=RING[i];
@@ -260,6 +342,10 @@ function makeClones(){
   const pts=[]; for (let i=0;i<=180;i++){ const a=(i/180)*Math.PI*2; pts.push(new THREE.Vector3(Math.cos(a),Math.sin(a),0)); }
   ringLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color:0xcfd3d7, transparent:true, opacity:0.0 }));
   ringLine.scale.setScalar(0.001); torusGroup.add(ringLine);
+  [...toroids, mainTorus].forEach(m=>{
+    const d=new THREE.Mesh(new THREE.CircleGeometry(1.3,48), new THREE.MeshBasicMaterial({ visible:false }));
+    d.userData.cfg=m.userData.cfg; m.add(d); hitDiscs.push(d); });
+  makeNames();
 }
 // i=0 at the top, then clockwise — reading order, so the ring runs the way the method runs
 function ringPos(i,radius){ const a=(Math.PI/2)-(i/N)*Math.PI*2; const K=ringK(); return new THREE.Vector3(Math.cos(a)*radius*K.x,Math.sin(a)*radius*K.y,0); }
@@ -325,14 +411,13 @@ function placeLabels(){
 }
 
 function handleHover(delta){
-  raycaster.setFromCamera(mouse,camera);
   const meshes=[...toroids,mainTorus];
-  const hit=raycaster.intersectObjects(meshes)[0];
-  const now=hit?hit.object:null;
+  const now=lastPointer==='mouse'?pick():null;
   if (now!==hoverLock){ hoverTimer+=delta; if(hoverTimer>0.08){ hoverLock=now; hoverTimer=0; } } else hoverTimer=0;
   renderer.domElement.style.cursor = hoverLock?'pointer':'default';
+  selected = tapped || focused || hoverLock;
   meshes.forEach(m=>{
-    const active=m===hoverLock;
+    const active=m.userData.cfg===selected;
     const base=(m===mainTorus)?centreScale():gateScale();
     const ts=base*(active?1.10:1.0);
     m.scale.x+=(ts-m.scale.x)*6*delta; m.scale.y+=(ts-m.scale.y)*6*delta; m.scale.z+=(ts-m.scale.z)*6*delta;
@@ -341,15 +426,17 @@ function handleHover(delta){
   });
 }
 
-addEventListener('mousemove',e=>{ mouse.x=(e.clientX/innerWidth)*2-1; mouse.y=-(e.clientY/innerHeight)*2+1; });
+addEventListener('pointermove',e=>{ lastPointer=e.pointerType||'mouse'; mouse.x=(e.clientX/innerWidth)*2-1; mouse.y=-(e.clientY/innerHeight)*2+1; });
+addEventListener('pointerdown',e=>{ lastPointer=e.pointerType||'mouse'; mouse.x=(e.clientX/innerWidth)*2-1; mouse.y=-(e.clientY/innerHeight)*2+1; });
 // One click handler: idle → begin; expanded → navigate the clicked FORM (mesh)
 renderer.domElement.addEventListener('click',()=>{
   if (tosOpen) return;
   if (state==='idle'){ begin(); return; }
   if (state==='expanded'){
-    raycaster.setFromCamera(mouse,camera);
-    const hit=raycaster.intersectObjects([...toroids,mainTorus])[0];
-    if (hit && hit.object.userData.cfg) descend(hit.object.userData.cfg);
+    const cfg=pick();
+    if (lastPointer==='mouse'){ if (cfg) descend(cfg); return; }
+    if (!cfg){ tapped=null; return; }
+    if (tapped===cfg) descend(cfg); else tapped=cfg;
   }
 });
 addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&!tosOpen) begin(); });
@@ -379,6 +466,7 @@ function animate(){
     mainTorus.material.color.lerp(mainTorus.userData.tint,0.05);
   }
   if (state==='expanding'||state==='expanded') placeLabels();
+  if (names.size) updateNames(delta, state==='expanded' && !leaving);
   renderer.render(scene,camera);
 }
 animate();
