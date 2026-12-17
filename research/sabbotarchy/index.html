@@ -58,6 +58,8 @@
     .footnote a { color:var(--accent); text-decoration:none; }
 
     footer { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); font-family:ui-monospace,Menlo,monospace; font-size:10px; color:var(--muted); letter-spacing:0.32em; text-transform:uppercase; }
+      /* bread-narrow: on phones the crumb trail yields to the back pill */
+    @media (max-width:600px){ .bread { max-width:54vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } }
   </style>
 </head>
 <body>
@@ -71,8 +73,8 @@
     <p class="meta-line">Layer II · methodology paper</p>
     <h1>The Obfuscratic Sabbotarchy Signature</h1>
     <p class="subtitle">A measurement framework for engineered-incompetence regimes.</p>
-    <p class="byline">B. Greenway · ThinkWell Labs Metrology · May 2026</p>
-    <a class="source-link" href="/papers/obfuscratic_sabbotarchy_methodology.md">↗ Open full paper (Markdown, ~34kb)</a>
+    <p class="byline">Briar Greenway · ThinkWell Labs Metrology · May 2026</p>
+    <a class="source-link" href="/papers/obfuscratic_sabbotarchy_methodology.html">↗ Open full paper (Markdown, ~34kb)</a>
 
     <h2>Abstract</h2>
     <p><i>Obfuscratic Sabbotarchy</i> — rule by sabotage (the sabbotarchic regime form) operating through deliberate obfuscation that frames the sabotage as incompetence (the obfuscratic operational signature) — names a regime character that has been observed informally but never measured formally. This paper proposes a <b>five-dimensional signature framework</b> that distinguishes engineered incompetence from genuine incompetence through measurable empirical patterns. A composite Obfuscratic Sabbotarchy Index emerges from the weighted aggregate of the five dimensions. The framework treats obfuscratic sabbotarchy as a <i>measurement problem</i> rather than a rhetorical accusation: <b>the diagnosis must survive evidence, not produce it.</b></p>
@@ -152,10 +154,11 @@
     <p>An architecture scoring below 30 is consistent with genuine incompetence or genuine competence and the framework provides no basis for further diagnostic claim. The instrument is a measurement apparatus, not an accusation — and that distinction is what makes it useful.</p>
 
     <div class="footnote">
-      Source: Greenway, B. <i>The Obfuscratic Sabbotarchy Signature.</i> ThinkWell Labs Metrology, May 2026. Companion: <a href="/papers/obfuscratic_sabbotarchy_scoring_rubric.md">scoring rubric</a> · <a href="/papers/obfuscratic_sabbotarchy_methodology.md">full methodology paper</a>. Related: <a href="/research/methodology/">framework methodology</a>, <a href="/predicates/multimalocracy/">Multimalocracy 42-mode taxonomy</a>.
+      Source: Greenway, B. <i>The Obfuscratic Sabbotarchy Signature.</i> ThinkWell Labs Metrology, May 2026. Companion: <a href="/papers/obfuscratic_sabbotarchy_scoring_rubric.html">scoring rubric</a> · <a href="/papers/obfuscratic_sabbotarchy_methodology.html">full methodology paper</a>. Related: <a href="/research/methodology/">framework methodology</a>, <a href="/predicates/multimalocracy/">Multimalocracy 42-mode taxonomy</a>.
     </div>
   </main>
 
   <footer>layer ii · research</footer>
+<script src="/assets/tos.js"></script>
 </body>
 </html>

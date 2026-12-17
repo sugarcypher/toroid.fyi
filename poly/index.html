@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>Polymorphic Catalysis Toroid</title>
 <style>
-  /* THEME — light is default; dark via body.dark-mode */
+  /* THEME — dark is default (descent continuity with the surface, 2026-10-02); light via the THEME toggle removing body.dark-mode */
   :root {
     --bg: #f5f3ec;
     --text: #1c1c1c;
@@ -322,9 +322,12 @@
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: rgba(0,0,0,0.02); }
   ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.18); border-radius: 3px; }
+
+  /* phones: the info and controls panels are tall; cap them so the toroid stays visible beneath */
+  @media (max-width:700px){ #info { max-width:72vw; max-height:34vh; font-size:11.5px; } #controls { max-height:40vh; } }
 </style>
 </head>
-<body translate="yes">
+<body translate="yes" class="dark-mode">
 <canvas id="canvas"></canvas>
 
 <div id="ui-toggle-bar">
@@ -374,12 +377,13 @@
 <div id="info">
   <div style="font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:8px;"><a href="/" style="color:#6a6a6a;text-decoration:none;border-bottom:1px dotted #bbb;">↩ surface</a><span style="color:#aaa;margin:0 7px;">/</span><a href="/system/" style="color:#6a6a6a;text-decoration:none;border-bottom:1px dotted #bbb;">the system</a><span style="color:#aaa;margin:0 7px;">/</span><span style="color:#999;">poly</span></div>
   <h1>Polymorphic Catalysis Toroid <span style="font-size:11px;opacity:0.7;font-weight:400;display:block;letter-spacing:0.02em;">Intent-Action Multi-Threshold Model of the State of the World</span></h1>
-  <div class="subtitle">ThinkWell Labs · B. Greenway · Integrated analytical instrument v0.3</div>
+  <div class="subtitle">ThinkWell Labs · Briar Greenway · Integrated analytical instrument v0.3</div>
 
   <div class="stats">
     <div>Actors: <span id="stat-actors">0</span> across 8 cluster tiers</div>
     <div>Targets: <span id="stat-targets">0</span> institutions under pressure</div>
     <div>Cell edges: <span id="stat-edges">0</span> documented connections</div>
+    <div>Relationships: <span id="stat-rel">0</span></div>
   </div>
 
   <div>Outer surface (spheres): actor coalitions, color-coded by cluster tier. Inner surface (octahedra): target institutions, color-coded by group. <strong>Central yellow icosahedron: Polymorphic Convergence</strong> — the structural attractor that all cell-flows route through. Lines: documented cell connections, color- and pattern-coded by intent channel.</div>
@@ -890,7 +894,8 @@ const actorFlow = {
   'wexner_arch':       'upper',
   'maxwell_arch':      'upper',
   'nxivm':             'upper',
-  'global_trafficking': 'upper'
+  'global_trafficking': 'upper',
+  'scotus':            'boundary'   // dual-role (also a target); boundary keeps the A-ref numbering stable
 };
 
 const targetFlow = {
@@ -1588,7 +1593,7 @@ const cells = [
   { id: '7.52', actor: 'nar', target: 'judiciary', channel: 'COORD', tier: 'D',
     name: 'NAR / Seven Mountains judicial-capture strategy',
     desc: 'New Apostolic Reformation explicit "Seven Mountains" mandate targeting government, judiciary, media, education for religious-political capture. Distinct operational coalition within broader Christian Nationalism.',
-    modes: ['Faithocracy','Propheticocracy','Theocracy','Imperocracy'],
+    modes: ['Faithocracy','Propheticocracy','Imperocracy'],   // 'Theocracy' (no slot, used once) folded into Faithocracy 2026-10-02
     complexes: ['GovMilitary'] },
   { id: '7.53', actor: 'us_exec', target: 'climate_stability', channel: 'COORD', tier: 'D',
     name: 'Climate stability rollback (sub-topology 7.24 expansion)',
@@ -3702,8 +3707,13 @@ cells.forEach(c => {
 });
 const sortedModes = [...allModes].sort((a, b) => modeCounts[b] - modeCounts[a]);
 
-// Filter actors and targets to those that participate in at least one cell
-const visibleActors = actors.filter(a => connectedActorIds.has(a.id));
+// Render every actor that carries at least one edge of ANY layer. Filtering on 7.x cells alone
+// (v0.33) silently dropped 51 of 130 R-cells, 9 of 50 B-wormholes and 4 of 17 P-cells, because
+// 30 actors appear only in the relationship layers — among them federalist_soc, whose R038 the
+// Deception Arcane cites by id. Audit: cycles/build/audit.mjs (2026-10-02).
+const edgeActorIds = new Set();
+[...actorLinks, ...wormholes, ...polarities].forEach(l => { edgeActorIds.add(l.a); edgeActorIds.add(l.b); });
+const visibleActors = actors.filter(a => connectedActorIds.has(a.id) || edgeActorIds.has(a.id));
 const visibleTargets = targets.filter(t => connectedTargetIds.has(t.id));
 
 // ===========================================================================
@@ -3750,7 +3760,7 @@ function torusNormal(phi, theta) {
 // SCENE SETUP — LIGHT THEME
 // ===========================================================================
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xf5f3ec);
+scene.background = new THREE.Color(0x0a0a0f);   // dark default; the THEME toggle flips it
 
 const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
 // Lower, more oblique 3/4 view — drops the camera nearer the equatorial plane so the
@@ -4434,7 +4444,7 @@ const vortexTypes = [
   { id: 'power',         name: 'Power consolidation',         centerActor: 'us_exec',           color: 0x7C3AED,
     sources: ['us_exec', 'doj', 'dod', 'odni', 'ice_dhs', 'fbi_lead', 'treasury', 'heritage', 'federalist_soc', 'america_first_legal'] },
   { id: 'capital',       name: 'Capital consolidation',       centerActor: 'asset_managers',    color: 0xCA8A04,
-    sources: ['asset_managers', 'private_equity', 'hedge_funds', 'sovereign_wealth', 'family_offices', 'thiel_network', 'big_banks'] },
+    sources: ['asset_managers', 'private_equity', 'hedge_funds', 'saudi', 'uae', 'family_offices', 'thiel_network', 'big_banks'] },   // 'sovereign_wealth' never existed as an actor; the sovereign-wealth actors are saudi / uae (fixed 2026-10-02)
   { id: 'money',         name: 'Money / finance consolidation', centerActor: 'big_banks',       color: 0x16A34A,
     sources: ['big_banks', 'sec', 'treasury', 'asset_managers', 'crypto_industry', 'rating_agencies', 'big4_accounting', 'insurance'] },
   { id: 'attention',     name: 'Attention consolidation',     centerActor: 'big_tech',          color: 0x06B6D4,
@@ -4802,7 +4812,7 @@ function initializeLabels() {
     label.element.style.color = actor.color;
     label.element.style.display = 'none';
     mesh.add(label);
-    nodeLabels[actor.id] = label;
+    nodeLabels['a:' + actor.id] = label;   // keyed by role: 13 ids are both an actor and a target
   });
   Object.values(targetMeshes).forEach(({ mesh }) => {
     const target = mesh.userData.data;
@@ -4811,7 +4821,7 @@ function initializeLabels() {
     label.element.style.color = target.color;
     label.element.style.display = 'none';
     mesh.add(label);
-    nodeLabels[target.id] = label;
+    nodeLabels['t:' + target.id] = label;
   });
 }
 
@@ -4819,12 +4829,12 @@ function initializeLabels() {
 function refreshLabelText() {
   Object.values(actorMeshes).forEach(({ mesh }) => {
     const actor = mesh.userData.data;
-    const label = nodeLabels[actor.id];
+    const label = nodeLabels['a:' + actor.id];
     if (label) label.element.textContent = makeLabelText(actor, true);
   });
   Object.values(targetMeshes).forEach(({ mesh }) => {
     const target = mesh.userData.data;
-    const label = nodeLabels[target.id];
+    const label = nodeLabels['t:' + target.id];
     if (label) label.element.textContent = makeLabelText(target, false);
   });
 }
@@ -5232,7 +5242,7 @@ function updateNodeVisuals() {
     const id = mesh.userData.data.id;
     const isInSelection = isSelected(id, 'actor');
     const isConnected = connectedActorIds.has(id);
-    const label = nodeLabels[id];
+    const label = nodeLabels['a:' + id];
 
     if (!hasSelection) {
       mesh.material.opacity = 1.0;
@@ -5257,7 +5267,7 @@ function updateNodeVisuals() {
     const id = mesh.userData.data.id;
     const isInSelection = isSelected(id, 'target');
     const isConnected = connectedTargetIds.has(id);
-    const label = nodeLabels[id];
+    const label = nodeLabels['t:' + id];
     const isInternational = internationalTargetIds.has(id);
     // International targets respect GLOBAL toggle
     const allowLabel = !isInternational || showGlobal;
@@ -5517,9 +5527,10 @@ document.getElementById('toggle-global').addEventListener('click', () => {
   rebuildAll();
 });
 
-// Dark / light mode toggle. Default: light. Toggling adds .dark-mode class to body
-// which switches all CSS variables. Three.js scene background is also updated.
-let darkMode = false;
+// Dark / light mode toggle. Default: dark (the surface is dark; arriving in a light page broke
+// the descent). Toggling removes/adds .dark-mode on body, which switches all CSS variables.
+let darkMode = true;
+setToggleActive('toggle-theme', true);
 document.getElementById('toggle-theme').addEventListener('click', () => {
   darkMode = !darkMode;
   document.body.classList.toggle('dark-mode', darkMode);
@@ -5631,6 +5642,7 @@ updateInternationalVisibility();
 rebuildAll();
 document.getElementById('stat-actors').textContent = visibleActors.length + ' (of ' + actors.length + ' documented)';
 document.getElementById('stat-targets').textContent = visibleTargets.length + ' (of ' + targets.length + ' documented)';
+document.getElementById('stat-rel').textContent = actorLinks.length + ' R · ' + wormholes.length + ' B · ' + polarities.length + ' P — all endpoints rendered';
 
 // ===========================================================================
 // HOVER & CLICK INTERACTION
@@ -6037,7 +6049,7 @@ const TIPS = [
   },
   {
     title: 'Targets populate the inner torus',
-    body: `<strong>Octahedra</strong> appear on the inner surface — these are targets (Medicaid, voting architecture, climate stability, Palestinians, Ukraine, and ~118 others). Colors mark target groups: red = populations under pressure, green = environmental, blue = federal agencies.<br><br>The full schema: <strong>136 actors</strong>, <strong>118 targets</strong>, <strong>349 documented operations</strong> between them.`,
+    body: `<strong>Octahedra</strong> appear on the inner surface — these are targets (Medicaid, voting architecture, climate stability, Palestinians, Ukraine, and ~118 others). Colors mark target groups: red = populations under pressure, green = environmental, blue = federal agencies.<br><br>The full schema: <strong>137 actors</strong>, <strong>118 targets</strong>, <strong>349 documented operations</strong> between them.`,
     apply: () => {
       setLayerVis({
         outerWire: true, innerWire: true, innerSolid: true,
@@ -6252,6 +6264,46 @@ try {
   // No localStorage access; default to showing tips
   showTipPanel();
 }
+
+// Deep links (2026-10-02) — so the Deception Arcane's anchors, the Removal footnotes and
+// /cycles/ can land on the exact evidence instead of the front door:
+//   /poly/?node=<actor or target id>      e.g. ?node=ice_dhs
+//   /poly/?cell=<7.x | R### | B### | P###> e.g. ?cell=B040 · ?cell=7.297 · ?cell=R038
+// A cell link selects the cell's originating actor at 1° and switches on the layer the
+// cell lives in; the tour is skipped and the state is otherwise the operational default.
+(function deepLink() {
+  let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+  const node = q.get('node'), cell = q.get('cell');
+  if (!node && !cell) return;
+  let id = node, layer = null, channel = null;
+  if (cell) {
+    const c = cells.find(x => x.id === cell);
+    if (c) { id = c.actor; channel = c.channel; }
+    else {
+      const r = actorLinks.find(x => x.id === cell), b = wormholes.find(x => x.id === cell), pp = polarities.find(x => x.id === cell);
+      const hit = r || b || pp;
+      if (hit) { id = hit.a; layer = r ? 'links' : (b ? 'worm' : 'pole'); }
+    }
+  }
+  if (!id || !(actorMeshes[id] || targetMeshes[id])) return;
+  document.getElementById('tip-panel').classList.add('hidden');
+  document.getElementById('tip-reopen').classList.add('visible');
+  setOperationalDefault();
+  if (channel) {   // a 7.x cell: switch on its intent channel so the edge itself draws
+    activeChannels.add(channel);
+    document.querySelectorAll('#controls input[data-channel]').forEach(cb => { if (cb.dataset.channel === channel) cb.checked = true; });
+  }
+  if (layer === 'links') { showActorLinks = true; setToggleActive('toggle-links', true); }
+  if (layer === 'worm')  { showWormholes = true;  setToggleActive('toggle-worm', true); }
+  if (layer === 'pole')  { showPolarities = true; setToggleActive('toggle-pole', true); }
+  selection = { type: 'node', value: id };
+  selectedDegree = 1;
+  updateNodeVisuals();
+  rebuildAll();
+  updateSelectionBanner();
+  updateLegendActiveStates();
+})();
 </script>
+<script src="/assets/tos.js"></script>
 </body>
 </html>

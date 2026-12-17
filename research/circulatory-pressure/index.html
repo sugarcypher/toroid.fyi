@@ -61,6 +61,8 @@
     .footnote a { color:var(--accent); text-decoration:none; }
 
     footer { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); font-family:ui-monospace,Menlo,monospace; font-size:10px; color:var(--muted); letter-spacing:0.32em; text-transform:uppercase; }
+      /* bread-narrow: on phones the crumb trail yields to the back pill */
+    @media (max-width:600px){ .bread { max-width:54vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } }
   </style>
 </head>
 <body>
@@ -73,7 +75,7 @@
   <main>
     <p class="meta-line">Layer II · structural white paper</p>
     <h1>Circulatory Pressure Architectures</h1>
-    <p class="byline">B. Greenway · ThinkWell Labs · 2026</p>
+    <p class="byline">Briar Greenway · ThinkWell Labs · 2026</p>
     <p class="byline" style="color:#807a99; font-size:10px;">A structural white paper on networked political destabilization</p>
     <a class="source-link" href="/matrix/circulatory_pressure_architectures_summary.pdf">↗ Open full paper (PDF, 5pp)</a>
 
@@ -165,5 +167,6 @@
   </main>
 
   <footer>layer ii · research</footer>
+<script src="/assets/tos.js"></script>
 </body>
 </html>

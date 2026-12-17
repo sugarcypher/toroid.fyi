@@ -161,7 +161,7 @@
   /* DATA TABLES */
   table.data { width: 100%; border-collapse: collapse; font-size: 12px; margin: 14px 0 6px; }
   /* Mobile: wide tables scroll inside their own box — the page never scrolls sideways */
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     table.data, table.double-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   }
   table.data th, table.data td { text-align: left; padding: 8px 12px 8px 0; vertical-align: top; line-height: 1.45; }
@@ -213,7 +213,9 @@
   .sources a { color: var(--ref); text-decoration: none; }
   .sources a:hover { text-decoration: underline; }
   .disclaimer { font-style: italic; }
-</style>
+    /* bread-narrow: on phones the crumb trail yields to the back pill */
+    @media (max-width:600px){ .bread { max-width:54vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } }
+  </style>
 </head>
 <body class="dark-mode">
 <!-- Toroidal System · go back -->
@@ -236,7 +238,7 @@
     <div class="instrument-title">
       <h1>The Removal Economy<span class="version">v0.1</span></h1>
       <div class="subtitle">Extraction Toroid — the labor that builds the nation, and the profit written to tear it out. One loop, measured at six stations, where the dysfunction is not the failure but the product.</div>
-      <div class="twl">ThinkWell Labs Metrology · B. Greenway · companion to the Obfuscratic Sabbotarchy — Deception Arcane</div>
+      <div class="twl">ThinkWell Labs Metrology · Briar Greenway · companion to the Obfuscratic Sabbotarchy — Deception Arcane</div>
     </div>
     <button class="theme-toggle" id="theme-toggle">THEME</button>
   </header>
@@ -450,7 +452,7 @@
       <a href="https://www.npr.org/2025/10/23/nx-s1-5538090/ice-detention-custody-immigration-arrest-enforcement-dhs-trump">NPR — deadliest year in ICE custody</a> ·
       <a href="https://www.cnn.com/2025/09/23/politics/us-citizen-children-separated-parents-deported-ice-invs">CNN — U.S.-citizen children separated</a>
     </p>
-    <p style="font-size:10.5px;color:var(--text-faint);"><strong style="color:var(--text-muted)">Status.</strong> v0.1 — first emanation of the Removal Economy toroid. Future versions: per-station evidence trails, longitudinal contract-flow tracking, and integration with the Polymorphic Catalysis Toroid cell references (B040 ICE/DHS ↔ private equity; 7.277 defense-tech immigration enforcement; 7.328 habeas erosion).</p>
+    <p style="font-size:10.5px;color:var(--text-faint);"><strong style="color:var(--text-muted)">Status.</strong> v0.1 — first emanation of the Removal Economy toroid. Toroid cell references, now linked: <a href="/poly/?cell=B040" style="color:var(--ref);text-decoration:none">B040</a> ICE/DHS ↔ private equity · <a href="/poly/?cell=7.277" style="color:var(--ref);text-decoration:none">7.277</a> defense-tech immigration enforcement · <a href="/poly/?cell=7.328" style="color:var(--ref);text-decoration:none">7.328</a> habeas erosion. Future versions: per-station evidence trails and longitudinal contract-flow tracking.</p>
     <p style="font-size:10.5px;"><strong>© ThinkWell Labs.</strong> All rights reserved. Reference only with citation — see <a href="/legal/" style="color:var(--ref);text-decoration:none">Terms &amp; Legal</a>.</p>
   </footer>
 
@@ -537,5 +539,6 @@ function focusStation(n) {
   setTimeout(() => panel.classList.remove('flash'), 1400);
 }
 </script>
+<script src="/assets/tos.js"></script>
 </body>
 </html>

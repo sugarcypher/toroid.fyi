@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>TOROID — a system of forms</title>
-<meta name="description" content="Eight instruments for seeing how a system's load-bearing layer is attacked and its value extracted. © ThinkWell Labs." />
+<meta name="description" content="Ten forms for seeing how a system's load-bearing layer is attacked and its value extracted — and how the seeing is attacked in turn. © ThinkWell Labs." />
 <meta property="og:title" content="TOROID — a system of forms · toroid.fyi" />
-<meta property="og:description" content="Eight instruments for seeing one thing: how a system's load-bearing layer is attacked, and its value quietly extracted." />
+<meta property="og:description" content="Ten forms for seeing one thing: how a system's load-bearing layer is attacked, its value quietly extracted, and the means of seeing cut." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://toroid.fyi/" />
 <meta name="theme-color" content="#111214" />
@@ -51,14 +51,20 @@
     /* permanent dark halo so labels read over bright metal AND dark space */
     text-shadow:0 1px 2px #05060a, 0 0 5px rgba(5,6,10,.95), 0 0 13px rgba(5,6,10,.8);
   }
-  .gate .gsub {
-    font-family:ui-monospace,Menlo,monospace; font-size:9px; letter-spacing:0.16em;
-    text-transform:uppercase; color:#cfd3d7; margin-top:7px;
-    text-shadow:0 1px 2px #05060a, 0 0 6px rgba(5,6,10,.95);
-  }
+  /* colour key: what kind of thing each gate opens */
+  #legend { position:fixed; left:16px; bottom:12px; z-index:22; display:flex; flex-direction:column; gap:6px;
+    font-family:ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--muted); opacity:0; transition:opacity 900ms ease; pointer-events:none; }
+  #legend.show { opacity:1; }
+  #legend .kind { display:flex; align-items:center; gap:8px; white-space:nowrap; }
+  #legend i { width:11px; height:11px; border-radius:50%; display:inline-block; flex:none; box-sizing:border-box; border:3px solid currentColor; }   /* a small ring: the key reads as the forms */
+  #legend b { font-weight:500; color:var(--fg); }
+  #legend em { font-style:normal; text-transform:none; letter-spacing:0.04em; color:#8a9096; }
   .gate.center .gname { letter-spacing:0.24em; }
   .gate:hover .gname, .gate:focus-visible .gname { text-shadow:0 1px 2px #05060a, 0 0 8px rgba(5,6,10,.95), 0 0 20px var(--gc,#fff); }
   .gate:hover, .gate:focus-visible { outline:none; transform:translate(-50%,-50%) scale(1.05); }
+  /* the names are drawn in the scene; these links stay for keyboard and screen readers */
+  #labels .gate { opacity:0 !important; pointer-events:none !important; }
 
   /* bottom-corner: persistent copyright + legal */
   .footmark {
@@ -69,40 +75,7 @@
   .footmark a { color:var(--muted); text-decoration:none; }
   .footmark a:hover { color:var(--fg); }
 
-  /* START HERE — Predicates promoted to the surface: a small, rapidly spinning ring, upper-left */
-  .start-here { position:fixed; top:20px; left:22px; z-index:25; display:flex; align-items:center; gap:11px; text-decoration:none; cursor:pointer; perspective:240px; }
-  .start-here .sh-ring { width:30px; height:30px; flex:none; border:3px solid #9adfe0; border-radius:50%; box-shadow:0 0 10px rgba(154,223,224,0.5); animation:shspin 1.05s linear infinite; transform-style:preserve-3d; }
-  @keyframes shspin { from { transform:rotateY(0deg); } to { transform:rotateY(360deg); } }
-  .start-here .sh-txt { display:flex; flex-direction:column; line-height:1.05; }
-  .start-here .sh-txt b { font-family:var(--ui); font-size:12px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#9adfe0; }
-  .start-here .sh-txt span { font-family:ui-monospace,Menlo,monospace; font-size:8.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-top:3px; }
-  .start-here:hover .sh-ring { box-shadow:0 0 18px rgba(154,223,224,0.85); }
-  .start-here:hover .sh-txt b { color:#fff; }
-  @media (prefers-reduced-motion:reduce){ .start-here .sh-ring { animation:none; } }
-  @media (max-width:700px){ .start-here .sh-txt span { display:none; } }
-
-  /* Terms-of-use agreement (first visit) */
-  .tos-veil {
-    position:fixed; inset:0; z-index:60; display:none; place-items:center;
-    background:rgba(6,7,10,0.78); -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px); padding:24px;
-  }
-  .tos-veil.show { display:grid; }
-  .tos-card {
-    max-width:560px; background:#15171b; border:1px solid rgba(207,211,215,0.18);
-    border-radius:6px; padding:30px 32px; color:var(--fg); box-shadow:0 20px 60px rgba(0,0,0,0.6);
-  }
-  .tos-card h2 { font-family:var(--ui); font-weight:500; font-size:18px; letter-spacing:0.06em; margin:0 0 14px; }
-  .tos-card p { font-weight:300; font-size:13.5px; line-height:1.62; color:#c4c8cd; margin:0 0 12px; }
-  .tos-card p b { color:var(--fg); font-weight:500; }
-  .tos-card .row { display:flex; align-items:center; gap:16px; margin-top:20px; flex-wrap:wrap; }
-  .tos-card a.terms { font-family:ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.1em; color:#9adfe0; text-decoration:none; }
-  .tos-card a.terms:hover { text-decoration:underline; }
-  .tos-card button {
-    font-family:var(--ui); font-size:12px; letter-spacing:0.16em; text-transform:uppercase; font-weight:500;
-    background:#eef0f2; color:#111214; border:0; border-radius:999px; padding:11px 22px; cursor:pointer;
-    transition:transform .15s, background .15s;
-  }
-  .tos-card button:hover { transform:translateY(-1px); background:#fff; }
+  /* Terms-of-use agreement (first visit) is the site-wide dialog from /assets/tos.js */
 
   #fallback { position:fixed; inset:0; z-index:30; display:none; place-items:center; background:#111214; }
   #fallback nav { display:flex; flex-direction:column; gap:13px; text-align:center; font-family:var(--ui); color:var(--fg); }
@@ -110,7 +83,9 @@
   #fallback a { color:var(--fg); text-decoration:none; letter-spacing:0.1em; opacity:0.85; }
   #fallback a:hover { opacity:1; }
 
-  @media (max-width:700px){ .gate{ width:150px; } .gate .gname{ font-size:12.5px; } .gate .gsub{ display:none; } .overlay .intro{ font-size:13px; } }
+  @media (max-height:520px) and (orientation:landscape){ .gate{ width:140px; } .gate .gname{ font-size:11px; letter-spacing:0.12em; } #legend{ font-size:9px; gap:3px; } #legend em{ display:none; } .overlay .intro{ display:none; } }
+  @media (max-width:700px){ .gate{ width:150px; } .gate .gname{ font-size:12.5px; }
+    #legend{ left:0; right:0; top:12px; bottom:auto; flex-direction:row; flex-wrap:wrap; justify-content:center; gap:4px 12px; font-size:9.5px; padding:0 10px; } #legend em{ display:none; } .overlay .intro{ font-size:13px; } }
 
   /* Static instruments index — visually hidden while the WebGL ring is live; revealed by <noscript> */
   .sr-nav { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
@@ -122,7 +97,7 @@
 <div class="overlay" id="overlay">
   <div class="title">TOROID</div>
   <div class="subtitle">A System of Forms</div>
-  <p class="intro">Eight instruments for seeing one thing: how a system's <b>load-bearing layer</b> — the people and functions a society runs on — is attacked, and its value quietly extracted. Each form is a measurement you can enter. <b>Why it matters:</b> the damage is real and ongoing; here it is documented from public sources and measured — interpretation offered as such, not allegation.</p>
+  <p class="intro">Ten forms for seeing one thing: how a system's <b>load-bearing layer</b> — the people and functions a society runs on — is attacked, and its value quietly extracted. Each form is coloured by what it opens: <b>instruments</b> to operate, <b>reading</b>, a <b>game</b>, <b>maps</b> of the whole, and the <b>archive</b> where it started. <b>Why it matters:</b> the damage is real and ongoing; here it is documented from public sources and measured — interpretation offered as such, not allegation.</p>
   <div class="hint" id="hint">click to enter the instrument ring</div>
 </div>
 
@@ -130,16 +105,18 @@
 <nav id="instruments" class="sr-nav" aria-label="The instruments">
   <h2>The instruments</h2>
   <ol>
-    <li><a href="/poly/">Polymorphic Catalysis — the Catalysis Toroid</a> (evidence layer: actors, targets, back-channels)</li>
-    <li><a href="/sabbot/">Obfuscratic Sabbotarchy — the Deception Arcane</a> (measurement layer: the engineered-incompetence index)</li>
-    <li><a href="/removal/">The Removal Economy — Extraction Toroid</a></li>
-    <li><a href="/book/">Named and Counted, Not Blamed nor Accounted</a> (the companion volume, in full)</li>
-    <li><a href="/substrate-attack/">The Substrate Attack — the live condition</a></li>
-    <li><a href="/play/">Sches — playable commitment substrate</a></li>
-    <li><a href="/matrix/">Polymorphic Matrix — precursor · archive</a></li>
-    <li><a href="/system/">The System — papers · terminology · method · legal</a></li>
+    <li><a href="/poly/">Polymorphic Catalysis — the Catalysis Toroid</a> (instrument: actors, targets, back-channels)</li>
+    <li><a href="/matrix/">Polymorphic Matrix</a> (archive: the first map of the circulation)</li>
+    <li><a href="/book/">Named and Counted, Not Blamed nor Accounted</a> (reading: the companion volume, in full)</li>
+    <li><a href="/substrate-attack/">The Substrate Attack</a> (reading: the cut beneath every loop)</li>
+    <li><a href="/removal/">The Removal Economy — Extraction Toroid</a> (instrument: one loop, six stations)</li>
+    <li><a href="/sabbot/">Obfuscratic Sabbotarchy — the Deception Arcane</a> (instrument: the engineered-incompetence index)</li>
+    <li><a href="/play/">Sches</a> (game: the commitment loop, as play)</li>
+    <li><a href="/cost/">The Real Cost of Governance Without Representation</a> (reading: a sourced ledger in reply to the October 2026 report)</li>
+    <li><a href="/cycles/">The Two Cycles</a> (map: how the forms fit, and where the gaps are)</li>
+    <li><a href="/system/">The System</a> (map: papers, terminology, method, legal)</li>
   </ol>
-  <p>Also: <a href="/predicates/">start here — the coined predicates</a> · <a href="/research/">research</a> · <a href="/huemain/">HueMain — hue-relation trainer</a> · <a href="/legal/">terms &amp; legal</a></p>
+  <p>Also: <a href="/predicates/">terminology — the coined predicates</a> · <a href="/research/">research</a> · <a href="/huemain/">HueMain — hue-relation trainer</a> · <a href="/legal/">terms &amp; legal</a></p>
 </nav>
 <noscript>
   <style>
@@ -154,45 +131,42 @@
 </noscript>
 
 <div id="labels" aria-label="Gates"></div>
-
-<a class="start-here" href="/predicates/" aria-label="Start here — the terminology and coined predicates">
-  <span class="sh-ring" aria-hidden="true"></span>
-  <span class="sh-txt"><b>Start here</b><span>terminology</span></span>
-</a>
+<div id="legend" aria-label="Colour key"></div>
 
 <div class="footmark">© ThinkWell Labs · <a href="/legal/">Terms &amp; Legal</a></div>
 
-<!-- First-visit terms agreement -->
-<div class="tos-veil" id="tos" role="dialog" aria-modal="true" aria-labelledby="tos-h">
-  <div class="tos-card">
-    <h2 id="tos-h">Before you enter</h2>
-    <p>This site is a set of analytical instruments — measurements and commentary on how public value is moved from where it does good into private extraction. It documents; it does not allege crimes.</p>
-    <p>All material on <b>toroid.fyi</b> is <b>© ThinkWell Labs</b>, all rights reserved. You may reference it <b>only with proper citation</b>. By entering you agree to these terms.</p>
-    <div class="row">
-      <a class="terms" href="/legal/">Read the full terms &amp; legal →</a>
-      <button id="tos-agree">Agree &amp; enter</button>
-    </div>
-  </div>
-</div>
-
 <div id="fallback" role="navigation" aria-label="Site gates"><nav><h1>TOROID</h1></nav></div>
 
+<!-- First-visit terms agreement — the site-wide dialog; must load before the ring script reads TWL_TOS -->
+<script src="/assets/tos.js"></script>
 <script src="/assets/vendor/three-r128.min.js"></script>
 <script>
 (() => {
 'use strict';
 
 // The gates. Each is a door to the page it fronts — the words AND the form are clickable.
+// Order follows the measurement cycle (see /cycles/); colour follows KINDS, what each gate opens.
+// Each gate is coloured by what kind of thing it opens; the legend names the kinds.
+const KINDS = {
+  instrument:{ label:'Instruments', gloss:'interactive · explore and score', color:0x7fd8e6 },
+  reading:   { label:'Reading',     gloss:'book · essay · ledger',          color:0xf0cf86 },
+  game:      { label:'Game',        gloss:'play the loop',                  color:0xff8f6b },
+  map:       { label:'Maps',        gloss:'how the whole fits',             color:0xc6b2ff },
+  archive:   { label:'Archive',     gloss:'where it started',               color:0x9fb39a },
+};
 const RING = [
-  { name:'Polymorphic Catalysis', sub:'Catalysis Toroid',     href:'/poly/',            color:0x9adfe0 },
-  { name:'Obfuscratic Sabbotarchy',sub:'Deception Arcane',     href:'/sabbot/',          color:0xc6b2ff },
-  { name:'The Removal Economy',    sub:'Extraction Toroid',     href:'/removal/',         color:0xf2766b },
-  { name:'Named and Counted',      sub:'Not blamed nor accounted', href:'/book/',         color:0xe8dcc0 },
-  { name:'The Substrate Attack',   sub:'The live condition',    href:'/substrate-attack/',color:0xf4a8d8 },
-  { name:'Sches',                  sub:'Playable commitment substrate', href:'/play/',   color:0xf4c485 },
-  { name:'Polymorphic Matrix',     sub:'Precursor · archive',   href:'/matrix/',          color:0x9adf86 },
+  { name:'Polymorphic Catalysis',   kind:'instrument', href:'/poly/' },
+  { name:'Polymorphic Matrix',      kind:'archive',    href:'/matrix/' },
+  { name:'Named and Counted',       kind:'reading',    href:'/book/' },
+  { name:'The Substrate Attack',    kind:'reading',    href:'/substrate-attack/' },
+  { name:'The Removal Economy',     kind:'instrument', href:'/removal/' },
+  { name:'Obfuscratic Sabbotarchy', kind:'instrument', href:'/sabbot/' },
+  { name:'Sches',                   kind:'game',       href:'/play/' },
+  { name:'The Real Cost',           kind:'reading',    href:'/cost/' },
+  { name:'The Two Cycles',          kind:'map',        href:'/cycles/' },
 ];
-const CENTER = { name:'The System', sub:'Papers · terminology · method · legal', href:'/system/', color:0xcfd3d7 };
+const CENTER = { name:'The System', kind:'map', href:'/system/' };
+[...RING, CENTER].forEach(g => { g.color = KINDS[g.kind].color; });
 const ALL = [...RING, CENTER];
 const N = RING.length;
 
@@ -208,29 +182,56 @@ camera.position.set(0,0,6.4);
 const renderer = new THREE.WebGLRenderer({ antialias:true });
 renderer.setSize(innerWidth, innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+// one key light casts every shadow: the forms shade the names threaded through them, and the names the forms
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
 
 scene.environment = makeEnvTexture();
 scene.add(new THREE.AmbientLight(0xffffff,0.35));
 const key=new THREE.DirectionalLight(0xffffff,1.4); key.position.set(5,6,5); scene.add(key);
+key.castShadow=true; key.shadow.mapSize.set(2048,2048); key.shadow.bias=-0.0004; key.shadow.normalBias=0.015; key.shadow.radius=3;
+Object.assign(key.shadow.camera,{ left:-5.5, right:5.5, top:5.5, bottom:-5.5, near:1, far:20 }); key.shadow.camera.updateProjectionMatrix();
 const rimL=new THREE.DirectionalLight(0x9fb4ff,0.5); rimL.position.set(-6,-2,3); scene.add(rimL);
 
 const torusGroup = new THREE.Group(); scene.add(torusGroup);
 const GEO = new THREE.TorusGeometry(1.0,0.3,32,110);
 const baseMat = new THREE.MeshStandardMaterial({ color:0xbfc3c7, metalness:0.92, roughness:0.34 });
 const mainTorus = new THREE.Mesh(GEO, baseMat.clone());
+mainTorus.castShadow=true; mainTorus.receiveShadow=true;   // the clones inherit both
 mainTorus.userData.cfg = CENTER;
 torusGroup.add(mainTorus);
 
 const toroids = [];
-const RING_RADIUS=2.5, RING_SCALE=0.50, CENTER_SCALE=0.74;
+const RING_RADIUS=2.9, RING_SCALE=0.48, CENTER_SCALE=0.74;
+// Camera distance that keeps the whole ring on screen. Landscape fits at 8.3; portrait (phones,
+// tablets held upright) is width-limited, so the distance grows until the ring's full width fits.
+// On portrait screens the ring becomes a tall ellipse (K.x < 1 < K.y) so the gates use the height
+// instead of crowding the width.
+function ringK(){ return camera.aspect<0.8 ? {x:0.62,y:1.4} : {x:1,y:1}; }
+const portrait=()=>camera.aspect<0.8;
+// portrait also shrinks the forms so nine of them clear each other and the centre
+function gateScale(){ return portrait()?0.40:RING_SCALE; }
+function centreScale(){ return portrait()?0.55:CENTER_SCALE; }
+// The margins hold the forms AND their labels, which sit outward of each form: the camera
+// pulls back far enough during the emanation that every gate and its name land on screen.
+function fitZ(){ const K=ringK(); const t=Math.tan(THREE.MathUtils.degToRad(camera.fov)/2);
+  const short=innerHeight<520 && !portrait();
+  const padW=portrait()?0.75:1.9, padH=portrait()?1.25:(short?2.3:1.55);
+  const zW=(RING_RADIUS*K.x+padW)/(t*camera.aspect), zH=(RING_RADIUS*K.y+padH)/t; return Math.max(9.0, zW, zH); }
+let ringLine=null;   // the faint closed line through the gates — the ring read as a cycle
 
 let state='idle', rotationSpeed=0.30, progress=0, pauseTimer=0;
+// The ring must always open facing the viewer. Spin angles are kept within one turn, eased back by
+// the shortest way, the ring only opens once it actually faces front, and from then on it is held there.
+const FACE_X=-0.28, FACE_Y=0;
+const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const facing=()=>Math.abs(wrapA(torusGroup.rotation.y-FACE_Y))<0.015 && Math.abs(wrapA(torusGroup.rotation.x-FACE_X))<0.015;
 let leaving=false, tosOpen=false;
 const clock=new THREE.Clock();
 const raycaster=new THREE.Raycaster();
 const mouse=new THREE.Vector2(-2,-2);
-let hoverLock=null, hoverTimer=0;
+let hoverLock=null, hoverTimer=0;      // hoverLock: the gate (cfg) under the pointer
+let tapped=null, focused=null, selected=null, lastPointer='mouse';
 
 const overlay=document.getElementById('overlay');
 const labelHost=document.getElementById('labels');
@@ -242,48 +243,143 @@ ALL.forEach((cfg) => {
   a.href=cfg.href;
   const hex='#'+cfg.color.toString(16).padStart(6,'0');
   a.style.setProperty('--gc',hex);
-  a.innerHTML=`<span class="gname">${cfg.name}</span><span class="gsub">${cfg.sub}</span>`;
+  a.innerHTML=`<span class="gname">${cfg.name}</span>`;
+  a.title=KINDS[cfg.kind].label+' · '+KINDS[cfg.kind].gloss;
   a.addEventListener('click',(e)=>{ e.preventDefault(); descend(cfg); });
+  a.addEventListener('focus',()=>{ focused=cfg; });
+  a.addEventListener('blur',()=>{ if (focused===cfg) focused=null; });
   labelHost.appendChild(a); labelMap.set(cfg,a);
 });
 
+const legend=document.getElementById('legend');
+legend.innerHTML=Object.values(KINDS).map(k=>`<span class="kind"><i style="color:#${k.color.toString(16).padStart(6,'0')}"></i><b>${k.label}</b><em>${k.gloss}</em></span>`).join('');
+
 // ---- terms gate (first visit) --------------------------------------------
-const tos=document.getElementById('tos');
-let autoTimer=null;
-function scheduleBegin(ms){ clearTimeout(autoTimer); autoTimer=setTimeout(begin, ms); }
-const agreed = (()=>{ try { return localStorage.getItem('twl-tos-agreed')==='1'; } catch(e){ return false; } })();
-if (!agreed){
-  tosOpen=true; tos.classList.add('show');   // every first-time visitor sees the terms
-}
+// The dialog itself lives in /assets/tos.js (site-wide, versioned). Here we only
+// hold the ring in 'idle' until the visitor has agreed.
+const agreed = !!(window.TWL_TOS && window.TWL_TOS.agreed);
+if (!agreed) tosOpen=true;                       // every first-time visitor agrees before the ring will begin
 // NOTE: no auto-advance — the emanation waits for a user click so the intro is readable.
-document.getElementById('tos-agree').addEventListener('click',(e)=>{
-  e.stopPropagation();
-  try { localStorage.setItem('twl-tos-agreed','1'); } catch(_){}
-  tos.classList.remove('show'); tosOpen=false;   // now the intro shows; click anywhere to begin
-});
+addEventListener('twl-tos-agreed',()=>{ tosOpen=false; });   // now the intro shows; click anywhere to begin
 
 function begin(){ if (state!=='idle'||tosOpen) return; state='slowing'; overlay.style.opacity=0; }
+
+// ---- names in the scene -------------------------------------------------------------
+// Each name is a thin plane threaded through its torus, turned so one side passes in front
+// of the tube and the other behind it: the form hides part of the word, so the word sits in
+// the same space the forms do. Hover, keyboard focus or one tap draws the name out sideways
+// into open space, facing the viewer; a click, or a second tap, opens the gate.
+const LINE_H=0.17, THREAD_Y=0.42;
+const names=new Map();                       // cfg -> { group, mat, w, h, e }
+const hitDiscs=[];                           // invisible discs: a gate answers across its hole too
+const smooth=t=>t*t*(3-2*t);
+function splitName(n){ if (n.length<=14) return [n]; const mid=n.length/2; let b=-1;
+  for (let i=0;i<n.length;i++) if (n[i]===' ' && (b<0 || Math.abs(i-mid)<Math.abs(b-mid))) b=i;
+  return b<0?[n]:[n.slice(0,b),n.slice(b+1)]; }
+// Glyph outlines for the gate names only — Droid Sans Bold, Copyright (c) 2005-2008 The Android
+// Open Source Project, Apache License 2.0 — inlined so the names need no font file.
+const GLYPHS={"cssFontWeight":"bold","ascender":1290,"underlinePosition":-154,"cssFontStyle":"normal","boundingBox":{"yMin":-407,"xMin":-269,"yMax":1391,"xMax":1695},"resolution":1000,"descender":-328,"familyName":"Droid Sans","lineHeight":1617,"underlineThickness":102,"glyphs":{" ":{"x_min":0,"x_max":0,"ha":361},"A":{"x_min":-0.25,"x_max":903.25,"ha":903,"o":"m 690 0 l 623 238 l 280 238 l 212 0 l 0 0 l 322 996 l 579 996 l 903 0 l 690 0 m 574 413 l 510 629 q 498 669 506 642 q 480 731 489 697 q 463 798 471 764 q 451 856 455 832 q 444 821 449 841 q 434 778 440 800 q 422 732 428 755 q 411 688 416 709 q 401 652 405 668 q 394 629 396 637 l 331 413 l 574 413 "},"B":{"x_min":125,"x_max":818,"ha":892,"o":"m 125 992 l 415 992 q 579 978 508 992 q 697 936 649 965 q 768 858 744 906 q 793 740 793 810 q 782 662 793 698 q 752 597 772 625 q 705 551 733 569 q 640 526 677 532 l 640 519 q 709 496 677 511 q 766 454 742 480 q 804 386 790 427 q 818 287 818 345 q 794 166 818 219 q 726 76 770 113 q 618 19 681 39 q 474 0 554 0 l 125 0 l 125 992 m 335 599 l 444 599 q 509 606 483 599 q 552 627 536 613 q 575 662 568 641 q 582 711 582 683 q 547 792 582 768 q 434 817 511 817 l 335 817 l 335 599 m 335 432 l 335 174 l 459 174 q 529 184 501 174 q 575 211 557 193 q 600 253 592 228 q 607 309 607 278 q 600 359 607 336 q 574 398 592 382 q 527 423 556 414 q 454 432 497 432 l 335 432 "},"C":{"x_min":81,"x_max":836.296875,"ha":885,"o":"m 546 831 q 439 807 485 831 q 361 740 392 784 q 313 633 329 696 q 297 492 297 571 q 311 351 297 413 q 356 247 326 289 q 433 183 386 205 q 546 160 481 160 q 667 174 606 160 q 799 213 727 188 l 799 36 q 734 13 766 23 q 669 -1 702 4 q 601 -10 636 -7 q 526 -14 566 -14 q 327 22 411 -14 q 188 125 243 59 q 107 285 133 192 q 81 494 81 379 q 111 700 81 606 q 201 862 142 794 q 346 968 260 930 q 546 1006 433 1006 q 694 987 620 1006 q 836 936 768 968 l 768 765 q 656 811 712 791 q 546 831 600 831 "},"D":{"x_min":125,"x_max":892,"ha":973,"o":"m 892 505 q 857 285 892 379 q 758 127 823 190 q 600 31 693 63 q 386 0 506 0 l 125 0 l 125 992 l 415 992 q 612 960 524 992 q 762 868 700 929 q 858 715 824 806 q 892 505 892 624 m 681 499 q 665 641 681 581 q 616 740 648 701 q 538 798 584 779 q 432 817 492 817 l 335 817 l 335 174 l 413 174 q 614 255 547 174 q 681 499 681 336 "},"E":{"x_min":125,"x_max":696,"ha":778,"o":"m 696 0 l 125 0 l 125 992 l 696 992 l 696 817 l 335 817 l 335 602 l 670 602 l 670 427 l 335 427 l 335 174 l 696 174 l 696 0 "},"F":{"x_min":125,"x_max":693,"ha":762,"o":"m 330 0 l 125 0 l 125 992 l 693 992 l 693 817 l 330 817 l 330 564 l 667 564 l 667 389 l 330 389 l 330 0 "},"H":{"x_min":125,"x_max":882,"ha":1007,"o":"m 882 0 l 671 0 l 671 428 l 335 428 l 335 0 l 125 0 l 125 992 l 335 992 l 335 603 l 671 603 l 671 992 l 882 992 l 882 0 "},"I":{"x_min":44.28125,"x_max":495.96875,"ha":541,"o":"m 495 0 l 44 0 l 44 119 l 165 174 l 165 817 l 44 872 l 44 992 l 495 992 l 495 872 l 375 817 l 375 174 l 495 119 l 495 0 "},"K":{"x_min":125,"x_max":880.25,"ha":880,"o":"m 880 0 l 641 0 l 413 412 l 335 354 l 335 0 l 125 0 l 125 992 l 335 992 l 335 514 l 417 654 l 644 992 l 877 992 l 561 544 l 880 0 "},"L":{"x_min":125,"x_max":696,"ha":743,"o":"m 125 0 l 125 992 l 335 992 l 335 174 l 696 174 l 696 0 l 125 0 "},"M":{"x_min":125,"x_max":1143,"ha":1268,"o":"m 523 0 l 305 778 l 299 778 q 306 657 303 715 q 308 605 307 632 q 310 553 309 579 q 311 503 311 527 q 312 461 312 480 l 312 0 l 125 0 l 125 992 l 410 992 l 625 233 l 629 233 l 856 992 l 1143 992 l 1143 0 l 947 0 l 947 469 q 947 509 947 487 q 948 556 947 531 q 950 607 949 581 q 951 657 951 633 q 956 776 954 714 l 951 776 l 716 0 l 523 0 "},"N":{"x_min":125,"x_max":963,"ha":1088,"o":"m 963 0 l 697 0 l 305 750 l 299 750 q 306 646 303 698 q 310 554 308 602 q 312 466 312 505 l 312 0 l 125 0 l 125 992 l 389 992 l 781 248 l 785 248 q 780 350 783 300 q 778 395 779 372 q 777 440 777 417 q 776 484 776 463 q 775 522 775 505 l 775 992 l 963 992 l 963 0 "},"O":{"x_min":81,"x_max":970,"ha":1050,"o":"m 970 496 q 943 287 970 382 q 861 126 916 193 q 722 22 806 59 q 525 -14 639 -14 q 327 22 411 -14 q 189 126 243 59 q 107 288 134 193 q 81 498 81 382 q 107 707 81 613 q 189 867 134 801 q 328 970 244 934 q 526 1007 411 1007 q 723 970 640 1007 q 861 867 807 934 q 943 706 916 800 q 970 496 970 612 m 297 496 q 310 355 297 417 q 352 250 324 293 q 423 184 380 207 q 525 160 466 160 q 629 184 585 160 q 699 250 672 207 q 740 355 727 293 q 753 496 753 417 q 740 636 753 574 q 699 742 727 698 q 629 808 672 785 q 526 832 586 832 q 424 808 467 832 q 352 742 380 785 q 310 636 324 698 q 297 496 297 574 "},"P":{"x_min":125,"x_max":769,"ha":831,"o":"m 335 526 l 377 526 q 513 561 467 526 q 558 674 558 596 q 517 782 558 747 q 389 817 476 817 l 335 817 l 335 526 m 769 682 q 749 557 769 616 q 684 451 729 497 q 565 379 639 406 q 383 352 492 352 l 335 352 l 335 0 l 125 0 l 125 992 l 400 992 q 565 970 496 992 q 680 909 635 949 q 747 812 725 869 q 769 682 769 754 "},"R":{"x_min":125,"x_max":875.25,"ha":875,"o":"m 335 545 l 393 545 q 520 581 481 545 q 558 685 558 616 q 517 786 558 756 q 389 817 476 817 l 335 817 l 335 545 m 335 379 l 335 0 l 125 0 l 125 992 l 396 992 q 678 918 587 992 q 769 694 769 844 q 755 601 769 642 q 719 527 741 559 q 666 471 696 495 q 604 430 637 447 q 739 215 679 310 q 789 136 765 175 q 832 67 813 98 q 863 18 851 37 l 875 0 l 641 0 l 427 379 l 335 379 "},"S":{"x_min":63.46875,"x_max":668,"ha":728,"o":"m 668 275 q 645 155 668 208 q 578 64 622 102 q 471 6 535 26 q 326 -14 408 -14 q 187 0 254 -14 q 63 45 120 15 l 63 241 q 129 211 96 225 q 196 185 162 197 q 265 167 231 174 q 333 160 299 160 q 392 168 368 160 q 432 190 417 176 q 455 223 448 203 q 462 264 462 242 q 450 314 462 292 q 417 354 438 335 q 365 390 396 372 q 298 427 335 408 q 228 467 267 444 q 155 524 189 490 q 98 607 121 558 q 75 723 75 655 q 97 842 75 790 q 159 931 119 895 q 258 987 200 968 q 388 1006 316 1006 q 458 1001 424 1006 q 526 987 492 996 q 594 965 560 978 q 663 936 627 953 l 596 772 q 539 797 565 786 q 487 816 512 808 q 438 827 462 823 q 389 831 414 831 q 308 802 336 831 q 280 727 280 774 q 288 683 280 702 q 316 646 297 663 q 364 612 334 630 q 435 572 393 594 q 529 517 486 545 q 603 454 572 488 q 651 376 634 420 q 668 275 668 333 "},"T":{"x_min":28,"x_max":735,"ha":762,"o":"m 487 0 l 277 0 l 277 817 l 28 817 l 28 992 l 735 992 l 735 817 l 487 817 l 487 0 "},"U":{"x_min":118,"x_max":876,"ha":994,"o":"m 876 992 l 876 349 q 852 205 876 272 q 781 90 829 139 q 661 13 733 41 q 492 -14 589 -14 q 331 12 401 -14 q 213 86 261 38 q 142 202 166 134 q 118 352 118 269 l 118 992 l 328 992 l 328 367 q 339 272 328 311 q 371 208 349 233 q 424 172 392 184 q 498 160 455 160 q 626 212 586 160 q 665 368 665 264 l 665 992 l 876 992 "},"V":{"x_min":-0.25,"x_max":847.25,"ha":847,"o":"m 634 992 l 847 992 l 537 0 l 308 0 l 0 992 l 212 992 l 380 394 q 389 356 383 383 q 401 296 395 329 q 414 231 408 263 q 423 176 420 198 q 433 231 427 198 q 446 296 439 263 q 459 355 453 328 q 469 394 465 382 l 634 992 "},"W":{"x_min":-0.25,"x_max":1287.25,"ha":1287,"o":"m 1048 0 l 809 0 l 687 489 q 681 517 684 499 q 672 559 677 536 q 663 607 667 582 q 654 656 658 632 q 647 700 650 679 q 642 732 644 720 q 638 700 641 720 q 631 656 635 679 q 622 608 627 633 q 613 559 618 582 q 605 517 609 536 q 598 487 601 498 l 477 0 l 238 0 l 0 992 l 206 992 l 319 450 q 325 418 321 439 q 333 372 328 398 q 343 318 338 346 q 353 262 348 289 q 361 211 357 235 q 368 173 366 188 q 373 211 370 188 q 381 260 377 234 q 390 314 385 286 q 399 366 395 342 q 407 409 404 390 q 413 436 411 428 l 551 992 l 735 992 l 873 436 q 879 409 875 428 q 887 366 882 390 q 896 314 891 342 q 905 260 901 286 q 913 211 910 234 q 919 173 917 188 q 925 211 921 188 q 933 262 929 235 q 943 318 938 289 q 953 372 948 346 q 962 418 958 398 q 967 450 965 439 l 1080 992 l 1287 992 l 1048 0 "},"X":{"x_min":-0.25,"x_max":871.25,"ha":871,"o":"m 871 0 l 631 0 l 428 375 l 224 0 l 0 0 l 301 511 l 20 992 l 252 992 l 438 635 l 620 992 l 847 992 l 563 500 l 871 0 "},"Y":{"x_min":-0.25,"x_max":812.25,"ha":811,"o":"m 406 583 l 585 992 l 812 992 l 511 385 l 511 0 l 301 0 l 301 379 l 0 992 l 227 992 l 406 583 "}}};
+const FONT=new THREE.Font(GLYPHS);
+const glyphGeo=new Map();                    // one extruded geometry per letter, shared by every name
+const NAME_SIZE=LINE_H*0.7, NAME_DEPTH=NAME_SIZE*0.34, TRACK=NAME_SIZE*0.14;
+function letter(ch){
+  if (!glyphGeo.has(ch)) glyphGeo.set(ch, new THREE.TextGeometry(ch,{ font:FONT, size:NAME_SIZE, height:NAME_DEPTH, curveSegments:6,
+    bevelEnabled:true, bevelThickness:NAME_SIZE*0.07, bevelSize:NAME_SIZE*0.03, bevelSegments:3 }));
+  return glyphGeo.get(ch);
+}
+const advance=ch=>(GLYPHS.glyphs[ch]?GLYPHS.glyphs[ch].ha:GLYPHS.glyphs[' '].ha)*NAME_SIZE/GLYPHS.resolution;
+// light silver, lit by the same key, rim and backdrop as the forms; only a faint floor so shadows still read
+const nameMaterial=()=>new THREE.MeshStandardMaterial({ color:0xf3f5f8, metalness:0.55, roughness:0.26, envMapIntensity:1.7, emissive:0x1e2125, transparent:true, opacity:0 });
+function buildName(cfg){
+  const lines=splitName(cfg.name.toUpperCase()), lead=LINE_H*1.3;
+  const mat=nameMaterial(), group=new THREE.Group(); let w=0;
+  lines.forEach((t,li)=>{
+    const chars=[...t], lw=chars.reduce((x,ch)=>x+advance(ch),0)+TRACK*(chars.length-1);
+    let x=-lw/2; const y=((lines.length-1)/2-li)*lead-NAME_SIZE*0.36;
+    chars.forEach(ch=>{ if (ch!==' '){ const m=new THREE.Mesh(letter(ch),mat); m.castShadow=true; m.receiveShadow=true; m.position.set(x,y,-NAME_DEPTH/2); m.userData.cfg=cfg; group.add(m); }
+      x+=advance(ch)+TRACK; });
+    w=Math.max(w,lw);
+  });
+  const h=lead*lines.length;
+  // one invisible plane over the whole name, so the pointer doesn't fall between letters
+  const hit=new THREE.Mesh(new THREE.PlaneGeometry(w+0.1,h), new THREE.MeshBasicMaterial({ visible:false }));
+  hit.userData.cfg=cfg; group.add(hit);
+  return { group, mat, w, h, hit };
+}
+function makeNames(){
+  ALL.forEach(cfg=>{ const n=buildName(cfg); n.e=0; torusGroup.add(n.group); names.set(cfg,n); });
+}
+const meshOf=cfg=>cfg===CENTER?mainTorus:toroids[RING.indexOf(cfg)];
+const _p=new THREE.Vector3();
+function updateNames(delta, show){
+  const k=reduceMotion?1:Math.min(1,delta*6.5);
+  const t=Math.tan(THREE.MathUtils.degToRad(camera.fov)/2);
+  names.forEach((n,cfg)=>{
+    const m=meshOf(cfg); if (!m) return;
+    const isC=cfg===CENTER, sc=isC?centreScale():gateScale();
+    n.e+=(((show&&cfg===selected)?1:0)-n.e)*k;
+    const e=smooth(Math.max(0,Math.min(1,n.e)));
+    // rest: threaded through the hole, at the form's own scale
+    const sRest=isC?sc/CENTER_SCALE*1.2:sc/RING_SCALE;
+    // out: in open space beside the form, facing the viewer, large enough to read
+    const zOut=isC?1.8:1.2, dist=camera.position.z-zOut;
+    const ppu=innerHeight/(2*dist*t);
+    const sOut=Math.max(sRest*1.12, (innerWidth<520?17:20)/(LINE_H*ppu));
+    let dx=0, dy=0;
+    if (!isC){ if (m.position.x<-0.3) dx=1; else if (m.position.x>0.3) dx=-1; else dy=m.position.y>0?-1:1; }
+    let xOut=m.position.x+dx*(1.3*m.scale.x+n.w*sOut/2+0.08);
+    const maxX=dist*t*camera.aspect-n.w*sOut/2-0.12;
+    xOut=Math.max(-maxX,Math.min(maxX,xOut));
+    let yOut=isC?m.position.y-0.15:m.position.y+dy*(1.3*m.scale.x+n.h*sOut/2+0.06);
+    const maxY=dist*t-n.h*sOut/2-0.1; yOut=Math.max(-maxY,Math.min(maxY,yOut));
+    n.group.position.set(m.position.x+(xOut-m.position.x)*e, m.position.y+(yOut-m.position.y)*e, m.position.z+(zOut-m.position.z)*e);
+    // threaded so the end that leads out is the end in front of the ring: right-side gates show their
+    // left end (and slide left), left-side gates show their right end (and slide right)
+    const ty=dx>0?-THREAD_Y:THREAD_Y;
+    n.group.rotation.set(-torusGroup.rotation.x*e, ty*(1-e), 0);
+    n.group.scale.setScalar(sRest+(sOut-sRest)*e);
+    const op=n.mat.opacity; n.mat.opacity=op+((show?1:0)-op)*Math.min(1,delta*(reduceMotion?60:3));
+    n.group.visible=n.mat.opacity>0.01;
+  });
+}
+function pick(){
+  raycaster.setFromCamera(mouse,camera);
+  const named=[...names.values()].filter(n=>n.mat.opacity>0.5).map(n=>n.hit);
+  const hit=raycaster.intersectObjects([...named,...hitDiscs])[0];
+  return hit?hit.object.userData.cfg:null;
+}
 
 function makeClones(){
   for (let i=0;i<N;i++){
     const m=mainTorus.clone(); m.material=baseMat.clone(); m.userData.cfg=RING[i];
-    m.userData.tint=new THREE.Color(0xbfc3c7).lerp(new THREE.Color(RING[i].color),0.55);
-    m.scale.setScalar(RING_SCALE); torusGroup.add(m); toroids.push(m);
+    m.userData.tint=new THREE.Color(0xbfc3c7).lerp(new THREE.Color(RING[i].color),0.9);   // the key's colour, in metal
+    m.scale.setScalar(gateScale()); torusGroup.add(m); toroids.push(m);
   }
-  mainTorus.userData.tint=new THREE.Color(0xcfd3d7);
+  mainTorus.userData.tint=new THREE.Color(0xcfd3d7).lerp(new THREE.Color(CENTER.color),0.9);
+  // connective ring: a thin circle through the gate centres, grown with the emanation
+  const pts=[]; for (let i=0;i<=180;i++){ const a=(i/180)*Math.PI*2; pts.push(new THREE.Vector3(Math.cos(a),Math.sin(a),0)); }
+  ringLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color:0xcfd3d7, transparent:true, opacity:0.0 }));
+  ringLine.scale.setScalar(0.001); torusGroup.add(ringLine);
+  [...toroids, mainTorus].forEach(m=>{
+    const d=new THREE.Mesh(new THREE.CircleGeometry(1.3,48), new THREE.MeshBasicMaterial({ visible:false }));
+    d.userData.cfg=m.userData.cfg; m.add(d); hitDiscs.push(d); });
+  makeNames();
 }
-function ringPos(i,radius){ const a=(-Math.PI/2)+(i/N)*Math.PI*2; return new THREE.Vector3(Math.cos(a)*radius,Math.sin(a)*radius,0); }
+// i=0 near the top, then clockwise — reading order, so the ring runs the way the method runs
+// turned a quarter-step so the two sides interleave: no gate on the left shares a height with one on the right
+const STAGGER=Math.PI/(2*N);
+function ringPos(i,radius){ const a=(Math.PI/2)-(i/N)*Math.PI*2-STAGGER; const K=ringK(); return new THREE.Vector3(Math.cos(a)*radius*K.x,Math.sin(a)*radius*K.y,0); }
 const easeInOut=t=>t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 
 // Returning visitors skip the emanation — the ring is already familiar; first visits keep the full sequence.
 const returning = (()=>{ try { return localStorage.getItem('twl-visited')==='1'; } catch(e){ return false; } })();
 if (reduceMotion || (returning && agreed)){
   overlay.style.display='none';
-  camera.position.z=7.9; torusGroup.rotation.set(-0.28,0,0);
-  makeClones();
+  camera.position.z=fitZ(); torusGroup.rotation.set(FACE_X,FACE_Y,0);
+  makeClones(); { const K=ringK(); ringLine.scale.set(RING_RADIUS*K.x,RING_RADIUS*K.y,1); } ringLine.material.opacity=0.16;
   toroids.forEach((m,i)=>{ m.position.copy(ringPos(i,RING_RADIUS)); m.material.color.copy(m.userData.tint); });
-  mainTorus.scale.setScalar(CENTER_SCALE); mainTorus.material.color.copy(mainTorus.userData.tint);
-  state='expanded'; labelHost.classList.add('show');
+  mainTorus.scale.setScalar(centreScale()); mainTorus.material.color.copy(mainTorus.userData.tint);
+  state='expanded'; labelHost.classList.add('show'); legend.classList.add('show');
 }
 
 function descend(cfg){
@@ -296,7 +392,7 @@ function descend(cfg){
     'background:radial-gradient(ellipse at center,'+hex+' 0%, rgba(17,18,20,0.96) 70%, #111214 100%);'+
     'transition:opacity 700ms cubic-bezier(.4,0,.2,1);';
   document.body.appendChild(wash);
-  labelHost.style.opacity=0;
+  labelHost.style.opacity=0; legend.style.opacity=0;
   requestAnimationFrame(()=>{ wash.style.opacity='1'; });
   setTimeout(()=>{ location.href=cfg.href; }, 720);
 }
@@ -306,36 +402,43 @@ addEventListener('pageshow',(e)=>{
   if (e.persisted){
     document.querySelectorAll('.wash').forEach(w=>w.remove());
     leaving=false;
-    if (state==='expanded'){ labelHost.style.opacity=''; labelHost.classList.add('show'); }
+    if (state==='expanded'){ labelHost.style.opacity=''; labelHost.classList.add('show'); legend.style.opacity=''; legend.classList.add('show'); }
   }
 });
 
 const _v=new THREE.Vector3();
-function project(obj,outward){
+function project(obj,outward,i){
   obj.getWorldPosition(_v);
-  if (outward){ const len=Math.hypot(_v.x,_v.y)||1; _v.x+=(_v.x/len)*0.6; _v.y+=(_v.y/len)*0.6; }
+  if (outward){
+    if (innerWidth<520){
+      // phones: the name sits under its form, never beside it — except the top gate, whose name
+      // sits above it (under it would land on its neighbours), and the lower gates, whose names
+      // lean outward so the pair at the foot of the ring don't collide
+      const a=(Math.PI/2)-(i/N)*Math.PI*2-STAGGER, sy=Math.sin(a), sx=Math.cos(a);
+      if (sy>0.95) _v.y+=0.72; else { _v.y-=0.72; if (sy<-0.3) _v.x+=Math.sign(sx)*0.45; }
+    }
+    else { const len=Math.hypot(_v.x,_v.y)||1; _v.x+=(_v.x/len)*0.6; _v.y+=(_v.y/len)*0.6; } }
   _v.project(camera);
   return { x:(_v.x*0.5+0.5)*innerWidth, y:(-_v.y*0.5+0.5)*innerHeight, z:_v.z };
 }
-const LBL_MX=110, LBL_MY=46;   // keep labels fully on-screen
-function clampX(x){ return Math.max(LBL_MX, Math.min(innerWidth-LBL_MX, x)); }
+const LBL_MY=46;   // keep labels fully on-screen
+function clampX(x){ const MX=innerWidth<700?78:110; return Math.max(MX, Math.min(innerWidth-MX, x)); }
 function clampY(y){ return Math.max(LBL_MY, Math.min(innerHeight-LBL_MY, y)); }
 function placeLabels(){
   toroids.forEach((m,i)=>{ const a=labelMap.get(RING[i]); if(!a)return;
-    const p=project(m,true); a.style.left=clampX(p.x)+'px'; a.style.top=clampY(p.y)+'px'; a.style.opacity=p.z>1?0:1; });
+    const p=project(m,true,i); a.style.left=clampX(p.x)+'px'; a.style.top=clampY(p.y)+'px'; a.style.opacity=p.z>1?0:1; });
   const c=labelMap.get(CENTER); if(c){ const p=project(mainTorus,false); c.style.left=clampX(p.x)+'px'; c.style.top=clampY(p.y)+'px'; }
 }
 
 function handleHover(delta){
-  raycaster.setFromCamera(mouse,camera);
   const meshes=[...toroids,mainTorus];
-  const hit=raycaster.intersectObjects(meshes)[0];
-  const now=hit?hit.object:null;
+  const now=lastPointer==='mouse'?pick():null;
   if (now!==hoverLock){ hoverTimer+=delta; if(hoverTimer>0.08){ hoverLock=now; hoverTimer=0; } } else hoverTimer=0;
   renderer.domElement.style.cursor = hoverLock?'pointer':'default';
+  selected = tapped || focused || hoverLock;
   meshes.forEach(m=>{
-    const active=m===hoverLock;
-    const base=(m===mainTorus)?CENTER_SCALE:RING_SCALE;
+    const active=m.userData.cfg===selected;
+    const base=(m===mainTorus)?centreScale():gateScale();
     const ts=base*(active?1.10:1.0);
     m.scale.x+=(ts-m.scale.x)*6*delta; m.scale.y+=(ts-m.scale.y)*6*delta; m.scale.z+=(ts-m.scale.z)*6*delta;
     const tz=active?0.45:0; m.position.z+=(tz-m.position.z)*6*delta;
@@ -343,43 +446,49 @@ function handleHover(delta){
   });
 }
 
-addEventListener('mousemove',e=>{ mouse.x=(e.clientX/innerWidth)*2-1; mouse.y=-(e.clientY/innerHeight)*2+1; });
+addEventListener('pointermove',e=>{ lastPointer=e.pointerType||'mouse'; mouse.x=(e.clientX/innerWidth)*2-1; mouse.y=-(e.clientY/innerHeight)*2+1; });
+addEventListener('pointerdown',e=>{ lastPointer=e.pointerType||'mouse'; mouse.x=(e.clientX/innerWidth)*2-1; mouse.y=-(e.clientY/innerHeight)*2+1; });
 // One click handler: idle → begin; expanded → navigate the clicked FORM (mesh)
 renderer.domElement.addEventListener('click',()=>{
   if (tosOpen) return;
   if (state==='idle'){ begin(); return; }
   if (state==='expanded'){
-    raycaster.setFromCamera(mouse,camera);
-    const hit=raycaster.intersectObjects([...toroids,mainTorus])[0];
-    if (hit && hit.object.userData.cfg) descend(hit.object.userData.cfg);
+    const cfg=pick();
+    if (lastPointer==='mouse'){ if (cfg) descend(cfg); return; }
+    if (!cfg){ tapped=null; return; }
+    if (tapped===cfg) descend(cfg); else tapped=cfg;
   }
 });
 addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&!tosOpen) begin(); });
-addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
+addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); if (state==='expanded'){ camera.position.z=fitZ(); const K=ringK(); toroids.forEach((m,i)=>m.position.copy(ringPos(i,RING_RADIUS))); if (ringLine) ringLine.scale.set(RING_RADIUS*K.x,RING_RADIUS*K.y,1); } });
 
 function animate(){
   requestAnimationFrame(animate);
   const delta=Math.min(clock.getDelta(),0.05);
-  if (state==='idle'){ torusGroup.rotation.y+=delta*rotationSpeed; torusGroup.rotation.x+=delta*0.16; }
+  if (state==='idle'){ torusGroup.rotation.y=wrapA(torusGroup.rotation.y+delta*rotationSpeed); torusGroup.rotation.x=wrapA(torusGroup.rotation.x+delta*0.16); }
   else if (state==='slowing'){
-    rotationSpeed-=delta*0.32; torusGroup.rotation.y+=delta*Math.max(rotationSpeed,0.02);
-    torusGroup.rotation.x+=(-0.28-torusGroup.rotation.x)*2.4*delta;
+    rotationSpeed-=delta*0.32; torusGroup.rotation.y=wrapA(torusGroup.rotation.y+delta*Math.max(rotationSpeed,0.02));
+    torusGroup.rotation.x=wrapA(torusGroup.rotation.x+wrapA(FACE_X-torusGroup.rotation.x)*2.4*delta);
     if (rotationSpeed<=0.02){ state='pause'; pauseTimer=0; }
   } else if (state==='pause'){
-    pauseTimer+=delta; torusGroup.rotation.x+=(-0.28-torusGroup.rotation.x)*3*delta; torusGroup.rotation.y+=(0-torusGroup.rotation.y)*3*delta;
-    if (pauseTimer>0.45){ makeClones(); state='expanding'; progress=0; }
+    pauseTimer+=delta; const k=Math.min(1,4*delta);
+    torusGroup.rotation.x=wrapA(torusGroup.rotation.x+wrapA(FACE_X-torusGroup.rotation.x)*k);
+    torusGroup.rotation.y=wrapA(torusGroup.rotation.y+wrapA(FACE_Y-torusGroup.rotation.y)*k);
+    if (pauseTimer>0.45 && (facing() || pauseTimer>2.5)){ torusGroup.rotation.set(FACE_X,FACE_Y,0); makeClones(); state='expanding'; progress=0; }
   } else if (state==='expanding'){
     progress+=delta*0.5; const e=easeInOut(Math.min(progress,1));
     toroids.forEach((m,i)=>m.position.copy(ringPos(i,RING_RADIUS*e)));
-    mainTorus.scale.setScalar(1+(CENTER_SCALE-1)*e); camera.position.z=6.4+e*1.5;
+    if (ringLine){ const K=ringK(); const rr=Math.max(0.001,RING_RADIUS*e); ringLine.scale.set(rr*K.x,rr*K.y,1); ringLine.material.opacity=0.16*e; }
+    mainTorus.scale.setScalar(1+(centreScale()-1)*e); camera.position.z=6.4+e*(fitZ()-6.4);
     toroids.forEach(m=>m.material.color.lerp(m.userData.tint,0.06));
-    if (progress>=1){ state='expanded'; labelHost.classList.add('show'); try { localStorage.setItem('twl-visited','1'); } catch(_){} }
+    if (progress>=1){ state='expanded'; labelHost.classList.add('show'); legend.classList.add('show'); try { localStorage.setItem('twl-visited','1'); } catch(_){} }
   } else if (state==='expanded'){
     handleHover(delta);
     toroids.forEach(m=>m.material.color.lerp(m.userData.tint,0.05));
     mainTorus.material.color.lerp(mainTorus.userData.tint,0.05);
   }
-  if (state==='expanding'||state==='expanded') placeLabels();
+  if (state==='expanding'||state==='expanded'){ torusGroup.rotation.set(FACE_X,FACE_Y,0); placeLabels(); }
+  if (names.size) updateNames(delta, state==='expanded' && !leaving);
   renderer.render(scene,camera);
 }
 animate();
@@ -395,7 +504,7 @@ function renderFallback(){
   const fb=document.getElementById('fallback'); const nav=fb.querySelector('nav');
   ALL.forEach(cfg=>{ const a=document.createElement('a'); a.href=cfg.href; a.textContent=cfg.name; nav.appendChild(a); });
   document.getElementById('overlay').style.display='none'; document.getElementById('stage').style.display='none';
-  document.getElementById('tos').classList.remove('show'); fb.style.display='grid';
+  fb.style.display='grid';   // the terms dialog (tos.js) stays up over the fallback until agreed
 }
 })();
 </script>

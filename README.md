@@ -11,10 +11,12 @@ re-enters its own origin.
 
 ```
 toroid-fyi/
-├── index.html    ← public root landing (mirrored in landing/index.html)
+├── index.html    ← public root: the opening ring (the old landing/ mirror was retired 2026-10-02)
 ├── poly/         ← Polymorphic Catalysis Toroid v0.33 (relational instrument)
 ├── sabbot/       ← Obfuscratic Sabbotarchy — Deception Arcane v0.1 (signature instrument)
 ├── play/         ← Strata-Dom-3D research game (ludic substrate)
+├── cycles/       ← The Two Cycles — meta-instrument (Oct 2026): extraction cycle × measurement
+│                  cycle on one torus; coverage map of the instruments; cross-instrument audit script
 ├── matrix/       ← Polymorphic Matrix v1 (precursor, March 2026)
 │                  └ + circulatory_pressure_architectures.{docx,summary.pdf}
 ├── huemain/      ← HueMain (hue-relation discrimination task)
@@ -29,7 +31,7 @@ toroid-fyi/
 The Catalysis Toroid and the Deception Arcane are companion instruments.
 
 - **Layer 1 — Evidence.** `poly/` documents operating-coalition architecture:
-  136 actors, 118 targets, 349 operational cells, 130 actor-actor relationship
+  137 actors, 118 targets, 349 operational cells, 130 actor-actor relationship
   cells, 50 wormhole backchannels, 17 polarity-tension cells, six consolidation
   vortices. Nested tire-and-inner-tube geometry, four parallel edge layers, six
   intent channels (STRUCT / CONV / COORD / OPP / INACT / UNK), 42-mode
@@ -68,6 +70,10 @@ recognized and resisted; an Obfuscratic regime without sabotage would have
 nothing to obfuscate.
 
 ## Deployment
+
+> Historical (May 2026). The live procedure is `DEPLOY.md`: push to `main` → GitHub Action →
+> Cloudflare Pages direct upload, repo root as output. Papers live only under `/papers/`;
+> documents render to sibling `.html` via `tools/render-md.mjs`.
 
 This is a static site. The `landing/` directory is the public root;
 all artifact subdirectories are self-contained HTML.
@@ -126,7 +132,7 @@ toroid-fyi/
   that reports per-relation median latency at the end of each run.
 - `matrix/` — **archive**, v1 (March 2026), precursor to the Catalysis Toroid;
   Circulatory Pressure Architectures paper (docx + summary PDF) lives here.
-- `index.html` / `landing/` — v0.1, awaiting Cloudflare deploy.
+- `index.html` — live; the ring of ten forms. `landing/` retired 2026-10-02 (301 → `/`).
 
 ## Citation
 
@@ -137,5 +143,6 @@ toroid-fyi/
 ---
 
 *This package was prepared May 22, 2026 on the consolidated `~/Documents/toroid-fyi/`
-working folder. Originals preserved unchanged in `Strat-Dom-3d/`,
+working folder (relocated to `~/Developer/toroid-fyi/` on 2026-09-22, out of iCloud Drive's
+Desktop & Documents sync, which had been writing ` 2` conflict copies into the tree). Originals preserved unchanged in `Strat-Dom-3d/`,
 `Polymorphic Matrix/`, `sabbotarchy/`, and `opmanifold/`.*

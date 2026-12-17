@@ -1,0 +1,121 @@
+{
+  "slate_id": "SLATE-2026-09",
+  "locked_on": null,
+  "locked_by": null,
+  "status": "draft_awaiting_lock",
+  "note": "The pre-registered candidate slate is the DENOMINATOR of the breadth layer. Every member needs a locked prior band prediction before any member is scored. Members below are transcribed from Named and Counted v8: the seven seeds and the reform lineage from Part VII; the dimension controls, the opposite-valence slot and the two adversarial tests from Parts VI and VIII. The four members with predicted_band set to null are the ones the book names without publishing a band prediction; those four must be predicted and locked before this slate can carry a breadth number.",
+  "threshold": 70,
+  "members": [
+    "IRS",
+    "DOGE",
+    "REGROLL",
+    "OBBBA",
+    "ICE",
+    "NIH",
+    "VA",
+    "GRACE",
+    "REINVGOV",
+    "PMA",
+    "IHS",
+    "HEALTHCAREGOV",
+    "ROUTINE-FLOOR",
+    "OPPOSITE-VALENCE",
+    "T1-PUBHEALTH-INFO",
+    "T2-TARIFF",
+    "PRESS-ACCESS"
+  ],
+  "member_roles": {
+    "IRS": "seed",
+    "DOGE": "seed",
+    "REGROLL": "seed",
+    "OBBBA": "seed",
+    "ICE": "seed",
+    "NIH": "seed",
+    "VA": "seed",
+    "GRACE": "reform_lineage",
+    "REINVGOV": "reform_lineage",
+    "PMA": "reform_lineage",
+    "IHS": "dimension_control",
+    "HEALTHCAREGOV": "dimension_control",
+    "ROUTINE-FLOOR": "negative_control",
+    "OPPOSITE-VALENCE": "opposite_valence",
+    "T1-PUBHEALTH-INFO": "adversarial_test",
+    "T2-TARIFF": "adversarial_test",
+    "PRESS-ACCESS": "seed_candidate"
+  },
+  "unscored_members_remain_in_denominator": true,
+  "denominator_rule": "Removing an unscored member from the denominator inflates breadth. Members leave the slate only by dated amendment with a stated reason, never because they are inconvenient.",
+  "locked_predictions": {
+    "T2-TARIFF": {
+      "predicted_band": "mixed_or_lower",
+      "locked_on": "2026-09-13T22:39:47Z",
+      "locked_on_local": "2026-09-13 15:39 PDT",
+      "locked_by": "Briar Greenway",
+      "how": "Reply 'lock' to the drafted prediction text, in session; the text below is what was locked",
+      "prediction_text": "T2 — tariff regime, 2025-Q1 to present. Predicted band: Mixed or lower. S1 low (no clean realized-beneficiary divergence; incidence falls on the administration's own constituencies). S5 mid (announcement volatility fires only if a coordinated internal plan sits behind incoherent external messaging; genuine internal reversal scores low). S3 is the open one: the re-imposition under §338 after the IEEPA ruling, then the August escalation, is a candidate anti-remediation anchor — the cheapest fix was accepting the ruling, refused twice — and it pulls the composite up. Locked with that in view.",
+      "falsification": "A composite in the high band (≥70) means the instrument failed to discriminate where discrimination was available; per Part VIII the analyst reports that failure. A composite below 70 reached only by scoring a dimension below what its anchors support is a manufactured acquittal and is worth less than an honest high score."
+    },
+    "PRED-2026-09-22-PRESS-ACCESS": {
+      "kind": "forecast_with_dated_triggers",
+      "subject": "Press-access architecture: Pentagon credential pledge (2025-10-15), AP v. Budowich (2025-02 →), White House ban of CNN / MS NOW / Politico (2026-09-18/19) and the five-network TV-pool suspension (2026-09-21); media consolidation as a coupled condition",
+      "locked_on": "2026-09-22T04:54:53Z",
+      "locked_on_local": "2026-09-21 21:54 PDT",
+      "locked_by": "Briar Greenway",
+      "how": "Reply 'lock' to the drafted prediction text, in session; the text below is what was locked, verbatim",
+      "analyst_statement_verbatim": "my prediction for this is that it will also not be fixed cheaply. and it most likely won't be fixed at all. leaving the space required for a purer propagandist state media to replace it. that combined with the media take over and mergers by the tech oligarchs could really distort any truth by never letting anything but lies be broadcast.",
+      "operative_form_drafted_by_claude_and_locked_by_analyst": {
+        "P1": {
+          "claim": "Not fixed cheaply. No credential restored by voluntary act before a court order.",
+          "falsified_if": "Any of the three outlets' credentials are restored without a court compelling it.",
+          "check_on": "2026-12-21",
+          "horizon": "T+90 (past the 2026-11-03 midterms)"
+        },
+        "P2": {
+          "claim": "Not fixed in fact. By T+365 either no final appellate ruling restores access, or a ruling exists and independent TV-pool coverage of presidential events is still below its 2026-09-18 baseline.",
+          "falsified_if": "The five-network pool is back to its 2026-09-18 baseline under a complied-with court order.",
+          "check_on": "2027-09-22",
+          "horizon": "T+365"
+        },
+        "P3": {
+          "claim": "Substitution, not vacuum. By T+365 the share of presidential-event footage originating from administration feeds or single-outlet friendly pools (Real America's Voice, OAN class) exceeds the share from the five-network pool, AND at least one of the state-imposed editorial boards at CNN or CBS has been altered, overridden, or allowed to lapse.",
+          "falsified_if": "The pool share recovers to majority, OR both editorial boards are intact and demonstrably exercised at T+365.",
+          "check_on": "2027-09-22",
+          "horizon": "T+365",
+          "note": "The tech-oligarch consolidation claim is carried by the CNN/CBS board condition, the only part measurable on a one-year horizon. The rest stays in the annex as documented structure, not a scored claim."
+        }
+      },
+      "explicitly_not_locked": "The phrase 'never letting anything but lies be broadcast' is an absolute and is not scored. Its measurable residue is P3.",
+      "baseline_measurements_needed_now": [
+        "RECORDED 2026-09-22 (unratified): independent TV-pool share of presidential-event footage, 4–17 Sept 2026 — see BASELINE-2026-09-22-pool-footage-share.md. B1 five-network presence at covered items 34/34; B2 covered items per fortnight 34, pool-only 24; B3 secondary-TV-as-sole-source 0/34; B4 closed-realized 29/63.",
+        "STILL OWED: composition and charter of the CNN and CBS editorial boards at merger close (expected by 2026-09-30)."
+      ],
+      "band_prediction_for_slate": "NOT STATED AT LOCK. Dimension-level only: high S3, high S5, low S1. PRESS-ACCESS therefore enters the slate as a candidate and stays OUTSIDE the breadth denominator until the analyst locks a band.",
+      "prior_instances_forming_the_base_rate": [
+        "Pentagon walkout 2025-10-15: policy unchanged at 11 months; ~15 reporters remain; OAN signed.",
+        "AP v. Budowich: injunction 2025-04-08; White House barred AP anyway and enforcement was denied; D.C. Circuit stay 2025-06-06 confined relief to the East Room; en banc denied 2025-07-22; argued 2025-11-24; undecided at 19 months."
+      ],
+      "observations_after_lock": [
+        {
+          "date": "2026-09-21",
+          "bears_on": "P1",
+          "observation": "Appeal vowed by the President at 15:39 EDT, before the government's response was due and two days before the first hearing (AX-023). Recorded as the cheap fix declined in advance; not a P1 result — P1 is checked 2026-12-21.",
+          "tag": "occurred"
+        },
+        {
+          "date": "2026-09-21",
+          "bears_on": "P3",
+          "observation": "First day without the five-network pool: helipad event with no usable audio; 'Trump TV: The Essentials Station' launched at 19:00 EDT; White House app promoted (AX-025). One day, not a share. The T+365 re-count keeps administration feeds and the secondary-TV slot (AX-021) as separate substitution channels.",
+          "tag": "occurred"
+        },
+        {
+          "date": "2026-09-23",
+          "bears_on": "P1",
+          "observation": "CHECKPOINT, not yet observed: TRO hearing before Judge Kelly, 15:30 EDT. Whatever is ordered, P1 turns on whether restoration follows by compulsion or by voluntary act.",
+          "tag": "projected"
+        }
+      ],
+      "record_note": "observations_after_lock added at register v1.12 (2026-09-22) from verified reporting; drafted with Claude; none changes P1–P3 or their triggers.",
+      "P3_inclusion_rule_fixed_2026-09-22": "A substitution channel originates or carries presidential-event footage a pool camera would otherwise have produced. Counted: secondary TV slot, Trump TV, White House app. Excluded: White House Wire, Media Bias portal. Fixed before any re-count; not chosen by reference to the vacancy (AX-026). Drafted with Claude; ratified by the analyst 2026-09-22 ('ship')."
+    }
+  }
+}

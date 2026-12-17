@@ -58,6 +58,8 @@
     .footnote a { color:var(--accent); text-decoration:none; }
 
     footer { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); font-family:ui-monospace,Menlo,monospace; font-size:10px; color:var(--muted); letter-spacing:0.32em; text-transform:uppercase; }
+      /* bread-narrow: on phones the crumb trail yields to the back pill */
+    @media (max-width:600px){ .bread { max-width:54vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } }
   </style>
 </head>
 <body>
@@ -71,8 +73,8 @@
     <p class="meta-line">Layer I · discriminative-vocabulary apparatus</p>
     <h1>Multimalocracy · 42-mode taxonomy</h1>
     <p class="gloss">A controlled vocabulary of governance modes — 42 numbered slots across six clusters (38 distinct predicates, four of them dual-listed across clusters). Built specifically to make Sabbotarchy distinguishable from adjacent modes that would otherwise absorb the cases.</p>
-    <p class="byline">B. Greenway · ThinkWell Labs · with proposed additions in revision v0.1</p>
-    <a class="source-link" href="/poly/multimalocracy_revision_proposal.md">↗ Open revision proposal (Markdown)</a>
+    <p class="byline">Briar Greenway · ThinkWell Labs · with proposed additions in revision v0.1</p>
+    <a class="source-link" href="/poly/multimalocracy_revision_proposal.html">↗ Open revision proposal (Markdown)</a>
 
     <h2>Why a controlled vocabulary</h2>
     <p>The standard governance lexicon — <i>corruption, capture, incompetence, dysfunction</i> — flattens distinct operational modes into a handful of casual labels. Critical analysis collapses because the words don't discriminate.</p>
@@ -105,7 +107,7 @@
         <div class="mode"><span class="num">11</span><div class="name">Mediocracy</div><div class="desc">Media-driven; between Optics and Deception.</div></div>
         <div class="mode"><span class="num">12</span><div class="name">Spectaculocracy</div><div class="desc">Rule by spectacle; overlaps Optics heavily.</div></div>
         <div class="mode"><span class="num">13</span><div class="name">Propheticocracy</div><div class="desc">Speculative-futures rule; near External and Hidden.</div></div>
-        <div class="mode"><span class="num">14</span><div class="name">Obfuscracy</div><div class="desc">Intentional complexity; overlaps Bureaucracy.</div></div>
+        <div class="mode"><span class="num">14</span><div class="name">Obfuscracy</div><div class="desc">Intentional complexity as the governing mode itself; overlaps Bureaucracy. Distinct from the <a href="/predicates/obfuscratic/" style="color:inherit">Obfuscratic</a> modifier, which names the signature any mode wears when it frames sabotage as incompetence — a regime can be Obfuscratic without being an Obfuscracy.</div></div>
       </div>
     </div>
 
@@ -162,6 +164,9 @@
     <h2>How the enumeration counts</h2>
     <p>The taxonomy enumerates <b>42 numbered slots</b>. Four of those slots are <i>cross-cluster listings</i> — the same mode placed in a second cluster where it also operates: Faithocracy (28 = 30), Marketerocracy (10 = 37), Spectaculocracy (12 = 39), Ridiculocracy (17 = 40). A dual-listed mode keeps both numbers so cluster-local reading stays intact, but it is <b>one mode, not two</b>: the 42 slots name 38 distinct predicates plus the four dual placements. Cluster 6 (Optics) is therefore best read as a cross-cluster <i>view</i> — three modes seen again through the optics lens, plus one mode of its own (Performocracy). When counting modes present in a case, count each dual-listed mode once.</p>
 
+    <h2>Against the instrument that uses it</h2>
+    <p>Checked against the Catalysis Toroid's cells on 2026-10-02 (<a href="/cycles/build/audit.mjs" style="color:inherit">audit script</a>). Two modes the toroid applies heavily had no slot — Necrocracy (73 cells) and Kleptocracy (33) — and are now listed under proposed additions (45, 46); a one-cell Theocracy tag was folded into Faithocracy. Ten slotted modes carry no cell yet (Anemocracy, Bureaucratocracy, Complexocracy, Consumerocracy, Cynicocracy, Diplocracy, Narratocracy, Oligarchy, Polygarkracy, Ridiculocracy): the vocabulary is wider than the evidence so far, which is the right way round. Sabbotarchy is deliberately not a slot: it operates behind the others. Slot 14 (Obfuscracy, the mode) and the Obfuscratic modifier are now glossed as distinct.</p>
+
     <div class="cluster" style="border-top-style:dashed;">
       <div class="label"><span class="swatch" style="background:#b6a4ff; box-shadow:0 0 8px rgba(182,164,255,0.5)"></span><span class="name">Cross-Cluster Intersections</span><span class="count">edge modes · 2</span></div>
       <div class="modes">
@@ -170,21 +175,24 @@
       </div>
     </div>
 
-    <h2>Proposed additions (matrix-derived)</h2>
-    <p>Two modes were generated during Convergence Topology construction and are proposed for inclusion in the next taxonomy revision:</p>
+    <h2>Proposed additions</h2>
+    <p>Two modes were generated during Convergence Topology construction (matrix-derived), and two more are carried by the Catalysis Toroid's cells and named as members in the methodology paper without ever having been given a slot (toroid-derived). All four are proposed for the next taxonomy revision:</p>
     <div class="modes" style="margin:18px 0 24px;">
       <a class="mode" href="/predicates/imperocracy/" style="text-decoration:none; display:block;"><span class="num">43</span><div class="name">Imperocracy</div><div class="desc">Rule by unbounded executive operating outside enforceable check. Surfaced by sub-topology assembly (cells 7.13 + 7.14 + 7.15).</div></a>
       <a class="mode" href="/predicates/documentocracy/" style="text-decoration:none; display:block;"><span class="num">44</span><div class="name">Documentocracy</div><div class="desc">Rule by apparatus-holders capturing credit from originators. Surfaced by attribution-correction during construction.</div></a>
+      <div class="mode"><span class="num">45</span><div class="name">Necrocracy</div><div class="desc">Rule producing population mortality as an accepted output. Toroid-derived: 73 cells. Sits between Thanatocracy (death-driven) and Kakistocracy; distinct in that the deaths are a by-product the regime books as acceptable, not the aim.</div></div>
+      <div class="mode"><span class="num">46</span><div class="name">Kleptocracy</div><div class="desc">Rule by theft. Toroid-derived: 33 cells. The standard term, kept because the cells need it and Plutocracy (rule by the wealthy) does not say how the wealth is taken.</div></div>
     </div>
 
     <h2>The originating concept</h2>
     <p><b>Sabbotarchy</b> occupies a special position in the taxonomy. It is the mode that operates <i>behind</i> other modes — providing the operational cover that allows the other modes to proceed without conventional accountability. The <a href="/predicates/obfuscratic/" style="color:var(--accent); text-decoration:none">Obfuscratic</a> modifier is what enables that operational position. The full concept-name is <b>Obfuscratic Sabbotarchy</b>; the taxonomy slot is filled by the regime-form noun, Sabbotarchy.</p>
 
     <div class="footnote">
-      Source: Greenway, B. <i>Multimalocracy Taxonomy Revision Proposal v0.1.</i> ThinkWell Labs, 2026. Full text: <a href="/poly/multimalocracy_revision_proposal.md">markdown</a>. Original diagrams: <a href="/archive/multimalocracy-v2.pdf">v2 PDF</a> · <a href="/archive/multimalocracy-v3.pdf">v3 PDF</a>. Per-mode pages — <a href="/predicates/sabbotarchy/">sabbotarchy</a>, <a href="/predicates/obfuscratic/">obfuscratic</a>, <a href="/predicates/imperocracy/">imperocracy</a>, <a href="/predicates/documentocracy/">documentocracy</a>.
+      Source: Greenway, B. <i>Multimalocracy Taxonomy Revision Proposal v0.1.</i> ThinkWell Labs, 2026. Full text: <a href="/poly/multimalocracy_revision_proposal.html">markdown</a>. Original diagrams: <a href="/archive/multimalocracy-v2.pdf">v2 PDF</a> · <a href="/archive/multimalocracy-v3.pdf">v3 PDF</a>. Per-mode pages — <a href="/predicates/sabbotarchy/">sabbotarchy</a>, <a href="/predicates/obfuscratic/">obfuscratic</a>, <a href="/predicates/imperocracy/">imperocracy</a>, <a href="/predicates/documentocracy/">documentocracy</a>.
     </div>
   </main>
 
   <footer>layer i · predicates</footer>
+<script src="/assets/tos.js"></script>
 </body>
 </html>
