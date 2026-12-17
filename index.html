@@ -51,11 +51,15 @@
     /* permanent dark halo so labels read over bright metal AND dark space */
     text-shadow:0 1px 2px #05060a, 0 0 5px rgba(5,6,10,.95), 0 0 13px rgba(5,6,10,.8);
   }
-  .gate .gsub {
-    font-family:ui-monospace,Menlo,monospace; font-size:9px; letter-spacing:0.16em;
-    text-transform:uppercase; color:#cfd3d7; margin-top:7px;
-    text-shadow:0 1px 2px #05060a, 0 0 6px rgba(5,6,10,.95);
-  }
+  /* colour key: what kind of thing each gate opens */
+  #legend { position:fixed; left:16px; bottom:12px; z-index:22; display:flex; flex-direction:column; gap:6px;
+    font-family:ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--muted); opacity:0; transition:opacity 900ms ease; pointer-events:none; }
+  #legend.show { opacity:1; }
+  #legend .kind { display:flex; align-items:center; gap:8px; white-space:nowrap; }
+  #legend i { width:9px; height:9px; border-radius:50%; display:inline-block; flex:none; }
+  #legend b { font-weight:500; color:var(--fg); }
+  #legend em { font-style:normal; text-transform:none; letter-spacing:0.04em; color:#8a9096; }
   .gate.center .gname { letter-spacing:0.24em; }
   .gate:hover .gname, .gate:focus-visible .gname { text-shadow:0 1px 2px #05060a, 0 0 8px rgba(5,6,10,.95), 0 0 20px var(--gc,#fff); }
   .gate:hover, .gate:focus-visible { outline:none; transform:translate(-50%,-50%) scale(1.05); }
@@ -77,8 +81,9 @@
   #fallback a { color:var(--fg); text-decoration:none; letter-spacing:0.1em; opacity:0.85; }
   #fallback a:hover { opacity:1; }
 
-  @media (max-height:520px) and (orientation:landscape){ .gate{ width:140px; } .gate .gname{ font-size:11px; letter-spacing:0.12em; } .gate .gsub{ display:none; } .overlay .intro{ display:none; } }
-  @media (max-width:700px){ .gate{ width:150px; } .gate .gname{ font-size:12.5px; } .gate .gsub{ display:none; } .overlay .intro{ font-size:13px; } }
+  @media (max-height:520px) and (orientation:landscape){ .gate{ width:140px; } .gate .gname{ font-size:11px; letter-spacing:0.12em; } #legend{ font-size:9px; gap:3px; } #legend em{ display:none; } .overlay .intro{ display:none; } }
+  @media (max-width:700px){ .gate{ width:150px; } .gate .gname{ font-size:12.5px; }
+    #legend{ left:0; right:0; top:12px; bottom:auto; flex-direction:row; flex-wrap:wrap; justify-content:center; gap:4px 12px; font-size:9.5px; padding:0 10px; } #legend em{ display:none; } .overlay .intro{ font-size:13px; } }
 
   /* Static instruments index — visually hidden while the WebGL ring is live; revealed by <noscript> */
   .sr-nav { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
@@ -90,7 +95,7 @@
 <div class="overlay" id="overlay">
   <div class="title">TOROID</div>
   <div class="subtitle">A System of Forms</div>
-  <p class="intro">Ten forms for seeing one thing: how a system's <b>load-bearing layer</b> — the people and functions a society runs on — is attacked, and its value quietly extracted. Each form is one measurement, some to operate and some to read; the ring runs in the order the work is done — <b>observe, name, measure, predict, check, correct</b>. <b>Why it matters:</b> the damage is real and ongoing; here it is documented from public sources and measured — interpretation offered as such, not allegation.</p>
+  <p class="intro">Ten forms for seeing one thing: how a system's <b>load-bearing layer</b> — the people and functions a society runs on — is attacked, and its value quietly extracted. Each form is coloured by what it opens: <b>instruments</b> to operate, <b>reading</b>, a <b>game</b>, <b>maps</b> of the whole, and the <b>archive</b> where it started. <b>Why it matters:</b> the damage is real and ongoing; here it is documented from public sources and measured — interpretation offered as such, not allegation.</p>
   <div class="hint" id="hint">click to enter the instrument ring</div>
 </div>
 
@@ -98,16 +103,16 @@
 <nav id="instruments" class="sr-nav" aria-label="The instruments">
   <h2>The instruments</h2>
   <ol>
-    <li><a href="/poly/">Polymorphic Catalysis — the Catalysis Toroid</a> (observe: actors, targets, back-channels)</li>
-    <li><a href="/matrix/">Polymorphic Matrix — precursor · archive</a> (name: the first map of the circulation)</li>
-    <li><a href="/book/">Named and Counted, Not Blamed nor Accounted</a> (name: the companion volume, in full)</li>
-    <li><a href="/substrate-attack/">The Substrate Attack — the live condition</a> (name: the cut beneath every loop)</li>
-    <li><a href="/removal/">The Removal Economy — Extraction Toroid</a> (observe and measure: one loop, six stations)</li>
-    <li><a href="/sabbot/">Obfuscratic Sabbotarchy — the Deception Arcane</a> (measure: the engineered-incompetence index)</li>
-    <li><a href="/play/">Sches — playable commitment substrate</a> (predict: the generator, as play)</li>
-    <li><a href="/cost/">The Real Cost of Governance Without Representation — companion ledger</a> (check: the report's arithmetic run on the variable it leaves out)</li>
-    <li><a href="/cycles/">The Two Cycles — meta-instrument</a> (correct: how the forms fit, and where the gaps are)</li>
-    <li><a href="/system/">The System — papers · terminology · method · legal</a></li>
+    <li><a href="/poly/">Polymorphic Catalysis — the Catalysis Toroid</a> (instrument: actors, targets, back-channels)</li>
+    <li><a href="/matrix/">Polymorphic Matrix</a> (archive: the first map of the circulation)</li>
+    <li><a href="/book/">Named and Counted, Not Blamed nor Accounted</a> (reading: the companion volume, in full)</li>
+    <li><a href="/substrate-attack/">The Substrate Attack</a> (reading: the cut beneath every loop)</li>
+    <li><a href="/removal/">The Removal Economy — Extraction Toroid</a> (instrument: one loop, six stations)</li>
+    <li><a href="/sabbot/">Obfuscratic Sabbotarchy — the Deception Arcane</a> (instrument: the engineered-incompetence index)</li>
+    <li><a href="/play/">Sches</a> (game: the commitment loop, as play)</li>
+    <li><a href="/cost/">The Real Cost of Governance Without Representation</a> (reading: a sourced ledger in reply to the October 2026 report)</li>
+    <li><a href="/cycles/">The Two Cycles</a> (map: how the forms fit, and where the gaps are)</li>
+    <li><a href="/system/">The System</a> (map: papers, terminology, method, legal)</li>
   </ol>
   <p>Also: <a href="/predicates/">terminology — the coined predicates</a> · <a href="/research/">research</a> · <a href="/legal/">terms &amp; legal</a></p>
 </nav>
@@ -124,6 +129,7 @@
 </noscript>
 
 <div id="labels" aria-label="Gates"></div>
+<div id="legend" aria-label="Colour key"></div>
 
 <div class="footmark">© ThinkWell Labs · <a href="/legal/">Terms &amp; Legal</a></div>
 
@@ -137,20 +143,28 @@
 'use strict';
 
 // The gates. Each is a door to the page it fronts — the words AND the form are clickable.
-// Ordered as the measurement cycle runs — observe, name, measure, predict, check, correct —
-// so the ring reads as the method, not as a menu (see /cycles/).
+// Order follows the measurement cycle (see /cycles/); colour follows KINDS, what each gate opens.
+// Each gate is coloured by what kind of thing it opens; the legend names the kinds.
+const KINDS = {
+  instrument:{ label:'Instruments', gloss:'interactive · explore and score', color:0x7fd8e6 },
+  reading:   { label:'Reading',     gloss:'book · essay · ledger',          color:0xf0cf86 },
+  game:      { label:'Game',        gloss:'play the loop',                  color:0xff8f6b },
+  map:       { label:'Maps',        gloss:'how the whole fits',             color:0xc6b2ff },
+  archive:   { label:'Archive',     gloss:'where it started',               color:0x9fb39a },
+};
 const RING = [
-  { name:'Polymorphic Catalysis', sub:'Catalysis Toroid · observe',        href:'/poly/',            color:0x9adfe0 },
-  { name:'Polymorphic Matrix',     sub:'Precursor · the first naming',      href:'/matrix/',          color:0x9adf86 },
-  { name:'Named and Counted',      sub:'Companion volume · name',   href:'/book/',            color:0xe8dcc0 },
-  { name:'The Substrate Attack',   sub:'The live condition · name',         href:'/substrate-attack/',color:0xf4a8d8 },
-  { name:'The Removal Economy',    sub:'Extraction Toroid · measure one loop', href:'/removal/',    color:0xf2766b },
-  { name:'Obfuscratic Sabbotarchy',sub:'Deception Arcane · measure',        href:'/sabbot/',          color:0xc6b2ff },
-  { name:'Sches',                  sub:'Commitment substrate · predict', href:'/play/',      color:0xf4c485 },
-  { name:'The Real Cost',          sub:'Companion ledger · check',          href:'/cost/',            color:0x6fa8ff },
-  { name:'The Two Cycles',         sub:'Meta-instrument · how the forms fit', href:'/cycles/',        color:0xffe66d },
+  { name:'Polymorphic Catalysis',   kind:'instrument', href:'/poly/' },
+  { name:'Polymorphic Matrix',      kind:'archive',    href:'/matrix/' },
+  { name:'Named and Counted',       kind:'reading',    href:'/book/' },
+  { name:'The Substrate Attack',    kind:'reading',    href:'/substrate-attack/' },
+  { name:'The Removal Economy',     kind:'instrument', href:'/removal/' },
+  { name:'Obfuscratic Sabbotarchy', kind:'instrument', href:'/sabbot/' },
+  { name:'Sches',                   kind:'game',       href:'/play/' },
+  { name:'The Real Cost',           kind:'reading',    href:'/cost/' },
+  { name:'The Two Cycles',          kind:'map',        href:'/cycles/' },
 ];
-const CENTER = { name:'The System', sub:'Papers · terminology · method · legal', href:'/system/', color:0xcfd3d7 };
+const CENTER = { name:'The System', kind:'map', href:'/system/' };
+[...RING, CENTER].forEach(g => { g.color = KINDS[g.kind].color; });
 const ALL = [...RING, CENTER];
 const N = RING.length;
 
@@ -216,10 +230,14 @@ ALL.forEach((cfg) => {
   a.href=cfg.href;
   const hex='#'+cfg.color.toString(16).padStart(6,'0');
   a.style.setProperty('--gc',hex);
-  a.innerHTML=`<span class="gname">${cfg.name}</span><span class="gsub">${cfg.sub}</span>`;
+  a.innerHTML=`<span class="gname">${cfg.name}</span>`;
+  a.title=KINDS[cfg.kind].label+' · '+KINDS[cfg.kind].gloss;
   a.addEventListener('click',(e)=>{ e.preventDefault(); descend(cfg); });
   labelHost.appendChild(a); labelMap.set(cfg,a);
 });
+
+const legend=document.getElementById('legend');
+legend.innerHTML=Object.values(KINDS).map(k=>`<span class="kind"><i style="background:#${k.color.toString(16).padStart(6,'0')}"></i><b>${k.label}</b><em>${k.gloss}</em></span>`).join('');
 
 // ---- terms gate (first visit) --------------------------------------------
 // The dialog itself lives in /assets/tos.js (site-wide, versioned). Here we only
@@ -237,7 +255,7 @@ function makeClones(){
     m.userData.tint=new THREE.Color(0xbfc3c7).lerp(new THREE.Color(RING[i].color),0.55);
     m.scale.setScalar(gateScale()); torusGroup.add(m); toroids.push(m);
   }
-  mainTorus.userData.tint=new THREE.Color(0xcfd3d7);
+  mainTorus.userData.tint=new THREE.Color(0xcfd3d7).lerp(new THREE.Color(CENTER.color),0.3);
   // connective ring: a thin circle through the gate centres, grown with the emanation
   const pts=[]; for (let i=0;i<=180;i++){ const a=(i/180)*Math.PI*2; pts.push(new THREE.Vector3(Math.cos(a),Math.sin(a),0)); }
   ringLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color:0xcfd3d7, transparent:true, opacity:0.0 }));
@@ -255,7 +273,7 @@ if (reduceMotion || (returning && agreed)){
   makeClones(); { const K=ringK(); ringLine.scale.set(RING_RADIUS*K.x,RING_RADIUS*K.y,1); } ringLine.material.opacity=0.16;
   toroids.forEach((m,i)=>{ m.position.copy(ringPos(i,RING_RADIUS)); m.material.color.copy(m.userData.tint); });
   mainTorus.scale.setScalar(centreScale()); mainTorus.material.color.copy(mainTorus.userData.tint);
-  state='expanded'; labelHost.classList.add('show');
+  state='expanded'; labelHost.classList.add('show'); legend.classList.add('show');
 }
 
 function descend(cfg){
@@ -268,7 +286,7 @@ function descend(cfg){
     'background:radial-gradient(ellipse at center,'+hex+' 0%, rgba(17,18,20,0.96) 70%, #111214 100%);'+
     'transition:opacity 700ms cubic-bezier(.4,0,.2,1);';
   document.body.appendChild(wash);
-  labelHost.style.opacity=0;
+  labelHost.style.opacity=0; legend.style.opacity=0;
   requestAnimationFrame(()=>{ wash.style.opacity='1'; });
   setTimeout(()=>{ location.href=cfg.href; }, 720);
 }
@@ -278,7 +296,7 @@ addEventListener('pageshow',(e)=>{
   if (e.persisted){
     document.querySelectorAll('.wash').forEach(w=>w.remove());
     leaving=false;
-    if (state==='expanded'){ labelHost.style.opacity=''; labelHost.classList.add('show'); }
+    if (state==='expanded'){ labelHost.style.opacity=''; labelHost.classList.add('show'); legend.style.opacity=''; legend.classList.add('show'); }
   }
 });
 
@@ -354,7 +372,7 @@ function animate(){
     if (ringLine){ const K=ringK(); const rr=Math.max(0.001,RING_RADIUS*e); ringLine.scale.set(rr*K.x,rr*K.y,1); ringLine.material.opacity=0.16*e; }
     mainTorus.scale.setScalar(1+(centreScale()-1)*e); camera.position.z=6.4+e*(fitZ()-6.4);
     toroids.forEach(m=>m.material.color.lerp(m.userData.tint,0.06));
-    if (progress>=1){ state='expanded'; labelHost.classList.add('show'); try { localStorage.setItem('twl-visited','1'); } catch(_){} }
+    if (progress>=1){ state='expanded'; labelHost.classList.add('show'); legend.classList.add('show'); try { localStorage.setItem('twl-visited','1'); } catch(_){} }
   } else if (state==='expanded'){
     handleHover(delta);
     toroids.forEach(m=>m.material.color.lerp(m.userData.tint,0.05));
