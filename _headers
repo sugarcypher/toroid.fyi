@@ -8,6 +8,10 @@
   Cache-Control: no-store
 /play/index.html
   Cache-Control: no-store
+/huemain/
+  Cache-Control: no-store
+/huemain/index.html
+  Cache-Control: no-store
 
 # The vendored Three.js bundle and audio/fonts are large and rarely change —
 # cache them, but not forever (they aren't content-hashed), so a swap is
@@ -24,6 +28,8 @@
 /DEPLOY.md
   X-Robots-Tag: noindex
 /README.md
+  X-Robots-Tag: noindex
+/cost/data/ledger.json
   X-Robots-Tag: noindex
 /cycles/REVIEW-2026-10-02.md
   Link: <https://toroid.fyi/cycles/REVIEW-2026-10-02>; rel="canonical"
