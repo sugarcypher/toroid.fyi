@@ -57,7 +57,7 @@
     color:var(--muted); opacity:0; transition:opacity 900ms ease; pointer-events:none; }
   #legend.show { opacity:1; }
   #legend .kind { display:flex; align-items:center; gap:8px; white-space:nowrap; }
-  #legend i { width:9px; height:9px; border-radius:50%; display:inline-block; flex:none; }
+  #legend i { width:11px; height:11px; border-radius:50%; display:inline-block; flex:none; box-sizing:border-box; border:3px solid currentColor; }   /* a small ring: the key reads as the forms */
   #legend b { font-weight:500; color:var(--fg); }
   #legend em { font-style:normal; text-transform:none; letter-spacing:0.04em; color:#8a9096; }
   .gate.center .gname { letter-spacing:0.24em; }
@@ -242,7 +242,7 @@ ALL.forEach((cfg) => {
 });
 
 const legend=document.getElementById('legend');
-legend.innerHTML=Object.values(KINDS).map(k=>`<span class="kind"><i style="background:#${k.color.toString(16).padStart(6,'0')}"></i><b>${k.label}</b><em>${k.gloss}</em></span>`).join('');
+legend.innerHTML=Object.values(KINDS).map(k=>`<span class="kind"><i style="color:#${k.color.toString(16).padStart(6,'0')}"></i><b>${k.label}</b><em>${k.gloss}</em></span>`).join('');
 
 // ---- terms gate (first visit) --------------------------------------------
 // The dialog itself lives in /assets/tos.js (site-wide, versioned). Here we only
@@ -339,10 +339,10 @@ function pick(){
 function makeClones(){
   for (let i=0;i<N;i++){
     const m=mainTorus.clone(); m.material=baseMat.clone(); m.userData.cfg=RING[i];
-    m.userData.tint=new THREE.Color(0xbfc3c7).lerp(new THREE.Color(RING[i].color),0.55);
+    m.userData.tint=new THREE.Color(0xbfc3c7).lerp(new THREE.Color(RING[i].color),0.9);   // the key's colour, in metal
     m.scale.setScalar(gateScale()); torusGroup.add(m); toroids.push(m);
   }
-  mainTorus.userData.tint=new THREE.Color(0xcfd3d7).lerp(new THREE.Color(CENTER.color),0.3);
+  mainTorus.userData.tint=new THREE.Color(0xcfd3d7).lerp(new THREE.Color(CENTER.color),0.9);
   // connective ring: a thin circle through the gate centres, grown with the emanation
   const pts=[]; for (let i=0;i<=180;i++){ const a=(i/180)*Math.PI*2; pts.push(new THREE.Vector3(Math.cos(a),Math.sin(a),0)); }
   ringLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color:0xcfd3d7, transparent:true, opacity:0.0 }));
