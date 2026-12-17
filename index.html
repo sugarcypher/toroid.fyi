@@ -187,11 +187,12 @@ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
 
 scene.environment = makeEnvTexture();
-scene.add(new THREE.AmbientLight(0xffffff,0.35));
-const key=new THREE.DirectionalLight(0xffffff,1.4); key.position.set(5,6,5); scene.add(key);
+// One light. The key sits overhead and a little in front, where the backdrop is brightest, so highlights,
+// reflections and shadows all agree; the ambient fill has no direction of its own.
+scene.add(new THREE.AmbientLight(0xffffff,0.42));
+const key=new THREE.DirectionalLight(0xffffff,1.55); key.position.set(0.8,7,6); scene.add(key);
 key.castShadow=true; key.shadow.mapSize.set(2048,2048); key.shadow.bias=-0.0004; key.shadow.normalBias=0.015; key.shadow.radius=3;
 Object.assign(key.shadow.camera,{ left:-5.5, right:5.5, top:5.5, bottom:-5.5, near:1, far:20 }); key.shadow.camera.updateProjectionMatrix();
-const rimL=new THREE.DirectionalLight(0x9fb4ff,0.5); rimL.position.set(-6,-2,3); scene.add(rimL);
 
 const torusGroup = new THREE.Group(); scene.add(torusGroup);
 const GEO = new THREE.TorusGeometry(1.0,0.3,32,110);
@@ -322,29 +323,61 @@ function updateNames(delta, show){
     // rest: threaded through the hole, at the form's own scale
     const sRest=isC?sc/CENTER_SCALE*1.2:sc/RING_SCALE;
     // out: in open space beside the form, facing the viewer, large enough to read
-    const zOut=isC?1.8:1.2, dist=camera.position.z-zOut;
+    const zOut=isC?1.3:0.9, dist=camera.position.z-zOut;
     const ppu=innerHeight/(2*dist*t);
     const sOut=Math.max(sRest*1.12, (innerWidth<520?17:20)/(LINE_H*ppu));
     let dx=0, dy=0;
     if (!isC){ if (m.position.x<-0.3) dx=1; else if (m.position.x>0.3) dx=-1; else dy=m.position.y>0?-1:1; }
-    let xOut=m.position.x+dx*(1.3*m.scale.x+n.w*sOut/2+0.08);
-    const maxX=dist*t*camera.aspect-n.w*sOut/2-0.12;
-    xOut=Math.max(-maxX,Math.min(maxX,xOut));
-    let yOut=isC?m.position.y-0.15:m.position.y+dy*(1.3*m.scale.x+n.h*sOut/2+0.06);
-    const maxY=dist*t-n.h*sOut/2-0.1; yOut=Math.max(-maxY,Math.min(maxY,yOut));
+    if (cfg===selected && show) [n.tx,n.ty]=placeOut(cfg,n,m,sOut,zOut,dx,dy);
+    const xOut=n.tx??m.position.x, yOut=n.ty??m.position.y;
     n.group.position.set(m.position.x+(xOut-m.position.x)*e, m.position.y+(yOut-m.position.y)*e, m.position.z+(zOut-m.position.z)*e);
     // threaded so the end that leads out is the end in front of the ring: right-side gates show their
     // left end (and slide left), left-side gates show their right end (and slide right)
     const ty=dx>0?-THREAD_Y:THREAD_Y;
     n.group.rotation.set(-torusGroup.rotation.x*e, ty*(1-e), 0);
     n.group.scale.setScalar(sRest+(sOut-sRest)*e);
-    const op=n.mat.opacity; n.mat.opacity=op+((show?1:0)-op)*Math.min(1,delta*(reduceMotion?60:3));
+    const want=!show?0:(selected&&cfg!==selected?0.35:1);
+    const op=n.mat.opacity; n.mat.opacity=op+(want-op)*Math.min(1,delta*(reduceMotion?60:4));
     n.group.visible=n.mat.opacity>0.01;
+    const cast=n.e<0.15; if (n.cast!==cast){ n.cast=cast; n.group.children.forEach(c=>{ if (c!==n.hit) c.castShadow=cast; }); }
   });
+}
+// Where a drawn-out name goes: beside its form on the side it slides toward, at the spot that covers
+// the least of any other form or resting name, measured on screen (so depth and the ring's tilt count),
+// and never off the edge.
+const _a=new THREE.Vector3(), _b=new THREE.Vector3();
+function scr(x,y,z){ _a.set(x,y,z); torusGroup.localToWorld(_a); _a.project(camera); return { x:_a.x*camera.aspect, y:_a.y }; }
+function scrBox(x,y,z,hw,hh){ const c=scr(x,y,z), r=scr(x+hw,y,z), u=scr(x,y+hh,z); return { x:c.x, y:c.y, hw:Math.abs(r.x-c.x), hh:Math.abs(u.y-c.y) }; }
+function overlapCircle(b,cx,cy,r){ const px=Math.max(b.x-b.hw,Math.min(cx,b.x+b.hw)), py=Math.max(b.y-b.hh,Math.min(cy,b.y+b.hh));
+  const d=Math.hypot(px-cx,py-cy); return d<r?(r-d):0; }
+function overlapBox(a,b){ const ox=Math.min(a.x+a.hw,b.x+b.hw)-Math.max(a.x-a.hw,b.x-b.hw), oy=Math.min(a.y+a.hh,b.y+b.hh)-Math.max(a.y-a.hh,b.y-b.hh);
+  return (ox>0&&oy>0)?Math.min(ox,oy):0; }
+function placeOut(cfg,n,m,sOut,zOut,dx,dy){
+  const obstacles=[], rests=[];
+  ALL.forEach(o=>{ if (o===cfg && cfg!==CENTER) return; const om=meshOf(o); if (!om) return;
+    const c=scr(om.position.x,om.position.y,om.position.z), e=scr(om.position.x+1.3*om.scale.x+0.06,om.position.y,om.position.z);
+    obstacles.push({ x:c.x, y:c.y, r:Math.hypot(e.x-c.x,e.y-c.y) });
+    const on=o===cfg?null:names.get(o); if (on){ const sr=o===CENTER?centreScale()/CENTER_SCALE*1.2:gateScale()/RING_SCALE;
+      rests.push(scrBox(om.position.x,om.position.y,om.position.z, on.w*sr*Math.cos(THREAD_Y)/2, on.h*sr/2)); } });
+  const hw=n.w*sOut/2+0.06, hh=n.h*sOut/2+0.03, own=1.3*m.scale.x;
+  const base=cfg===CENTER?{x:m.position.x,y:m.position.y-(own+hh+0.04)}
+    : { x:m.position.x+dx*(own+hw+0.04), y:m.position.y+dy*(own+hh+0.04) };
+  const ys=cfg===CENTER?[0,-0.3,2*(own+hh+0.04),2*(own+hh+0.04)+0.3]:[0,0.3,-0.3,0.6,-0.6,0.9,-0.9,1.2,-1.2], xs=dx?[0,0.35,0.7]:[0,0.4,-0.4];
+  let best=null;
+  for (const sx of xs) for (const sy of ys){
+    const x=base.x+(dx?dx*sx:sx), y=base.y+sy, b=scrBox(x,y,zOut,hw,hh);
+    let cost=0;
+    obstacles.forEach(o=>{ cost+=overlapCircle(b,o.x,o.y,o.r); });
+    rests.forEach(r=>{ cost+=overlapBox(b,r)*0.6; });
+    const offX=Math.max(0,Math.abs(b.x)+b.hw-(camera.aspect-0.03)), offY=Math.max(0,Math.abs(b.y)+b.hh-0.97);
+    cost+=(offX+offY)*20 + (Math.abs(sx)+Math.abs(sy))*0.004;
+    if (!best||cost<best.cost) best={cost,x,y};
+  }
+  return [best.x,best.y];
 }
 function pick(){
   raycaster.setFromCamera(mouse,camera);
-  const named=[...names.values()].filter(n=>n.mat.opacity>0.5).map(n=>n.hit);
+  const named=[...names.values()].filter(n=>n.mat.opacity>0.6).map(n=>n.hit);
   const hit=raycaster.intersectObjects([...named,...hitDiscs])[0];
   return hit?hit.object.userData.cfg:null;
 }
