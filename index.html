@@ -274,7 +274,8 @@ const LINE_H=0.17, THREAD_Y=0.42;
 const names=new Map();                       // cfg -> { group, mat, w, h, e }
 const hitDiscs=[];                           // invisible discs: a gate answers across its hole too
 const smooth=t=>t*t*(3-2*t);
-function splitName(n){ if (n.length<=14) return [n]; const mid=n.length/2; let b=-1;
+// names longer than ten characters take two lines, so a resting name stays within its own form's reach
+function splitName(n){ if (n.length<=10) return [n]; const mid=n.length/2; let b=-1;
   for (let i=0;i<n.length;i++) if (n[i]===' ' && (b<0 || Math.abs(i-mid)<Math.abs(b-mid))) b=i;
   return b<0?[n]:[n.slice(0,b),n.slice(b+1)]; }
 // Glyph outlines for the gate names only — Droid Sans Bold, Copyright (c) 2005-2008 The Android
@@ -405,7 +406,9 @@ function ringPos(i,radius){ const a=(Math.PI/2)-(i/N)*Math.PI*2-STAGGER; const K
 const easeInOut=t=>t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 
 // Returning visitors skip the emanation — the ring is already familiar; first visits keep the full sequence.
-const returning = (()=>{ try { return localStorage.getItem('twl-visited')==='1'; } catch(e){ return false; } })();
+// The splash and the emanation play on every new visit; only a return to the surface within the same
+// browser session (back from a gate) opens straight onto the spread ring.
+const returning = (()=>{ try { return sessionStorage.getItem('twl-visited')==='1'; } catch(e){ return false; } })();
 if (reduceMotion || (returning && agreed)){
   overlay.style.display='none';
   camera.position.z=fitZ(); torusGroup.rotation.set(FACE_X,FACE_Y,0);
@@ -418,7 +421,7 @@ if (reduceMotion || (returning && agreed)){
 function descend(cfg){
   if (state!=='expanded'||leaving) return;
   leaving=true;
-  try { localStorage.setItem('twl-visited','1'); } catch(_){}
+  try { sessionStorage.setItem('twl-visited','1'); } catch(_){}
   const hex='#'+cfg.color.toString(16).padStart(6,'0');
   const wash=document.createElement('div'); wash.className='wash';
   wash.style.cssText='position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;'+
@@ -514,7 +517,7 @@ function animate(){
     if (ringLine){ const K=ringK(); const rr=Math.max(0.001,RING_RADIUS*e); ringLine.scale.set(rr*K.x,rr*K.y,1); ringLine.material.opacity=0.16*e; }
     mainTorus.scale.setScalar(1+(centreScale()-1)*e); camera.position.z=6.4+e*(fitZ()-6.4);
     toroids.forEach(m=>m.material.color.lerp(m.userData.tint,0.06));
-    if (progress>=1){ state='expanded'; labelHost.classList.add('show'); legend.classList.add('show'); try { localStorage.setItem('twl-visited','1'); } catch(_){} }
+    if (progress>=1){ state='expanded'; labelHost.classList.add('show'); legend.classList.add('show'); try { sessionStorage.setItem('twl-visited','1'); } catch(_){} }
   } else if (state==='expanded'){
     handleHover(delta);
     toroids.forEach(m=>m.material.color.lerp(m.userData.tint,0.05));
