@@ -92,6 +92,8 @@
 </style>
 </head>
 <body>
+<!-- Entry splash — a separate layer in front of everything below; removes itself on READ NOW -->
+<script src="/assets/splash.js"></script>
 <div id="stage"></div>
 
 <div class="overlay" id="overlay">
@@ -528,6 +530,8 @@ function animate(){
   renderer.render(scene,camera);
 }
 animate();
+// read-only handle for /assets/ring-badges.js (the notification badges); changes nothing above
+window.TWL_RING={ toroids, mainTorus, camera, torusGroup, RING, CENTER, descend, get state(){ return state; }, get leaving(){ return leaving; } };
 
 function makeEnvTexture(){
   const c=document.createElement('canvas'); c.width=16; c.height=128;
@@ -544,5 +548,6 @@ function renderFallback(){
 }
 })();
 </script>
+<script src="/assets/ring-badges.js"></script>
 </body>
 </html>
