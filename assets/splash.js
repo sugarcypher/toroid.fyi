@@ -1,5 +1,5 @@
 /*
- * toroid.fyi — entry splash ("Program Initiated…" → "Urgent Messages: 17").
+ * toroid.fyi — entry splash ("Program Initiated…" → "Urgent Messages: N").
  * © ThinkWell Labs.
  *
  * A self-contained layer that plays in front of the homepage. It does not touch
@@ -96,7 +96,8 @@
   WORDS.forEach(function (w) { w.t0 = tt; tt += w.d; w.t1 = tt; });
   var T_ALERT = tt;                       // urgent alert, sound, flashing
   var T_CODE_END = WORDS[4].t1 + 0.5;     // code stops breaking through during the welcome
-  var ALERT_TEXT = 'URGENT MESSAGES: 17';
+  var TOTAL = window.TWL_URGENT_TOTAL || 0;                // counted from /assets/urgent-messages.js
+  var ALERT_TEXT = 'URGENT MESSAGES: ' + TOTAL;
   var T_READ = T_ALERT + 0.9;             // READ NOW appears
 
   // ---- DOM ----------------------------------------------------------------------
@@ -124,7 +125,7 @@
   root.id = 'twl-splash';
   root.setAttribute('role', 'dialog');
   root.setAttribute('aria-modal', 'true');
-  root.setAttribute('aria-label', 'Program initiated. User remains anonymous. Welcome, user. Urgent messages: 17.');
+  root.setAttribute('aria-label', 'Program initiated. User remains anonymous. Welcome, user. Urgent messages: ' + TOTAL + '.');
   var cv = document.createElement('canvas'); cv.className = 'scr'; cv.setAttribute('aria-hidden', 'true');
   var ctx = cv.getContext('2d');
   var readBtn = document.createElement('button'); readBtn.className = 'read'; readBtn.type = 'button';
