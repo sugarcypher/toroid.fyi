@@ -89,8 +89,8 @@
     { s: 'LOADING',               d: 0.95, bar: true },
     { s: 'DOWNLOADING',           d: 0.95, bar: true },
     { s: 'UPLOADING QUANTUM KEY', d: 1.25, bar: true },
-    { s: 'USER IDENTIFIED',       d: 1.15 },
-    { s: 'WELCOME BACK USER',     d: 1.9, calm: true }
+    { s: 'USER REMAINS ANONYMOUS', d: 1.35 },
+    { s: 'WELCOME USER',          d: 1.9, calm: true }
   ];
   var tt = T_GLITCH_END;
   WORDS.forEach(function (w) { w.t0 = tt; tt += w.d; w.t1 = tt; });
@@ -124,7 +124,7 @@
   root.id = 'twl-splash';
   root.setAttribute('role', 'dialog');
   root.setAttribute('aria-modal', 'true');
-  root.setAttribute('aria-label', 'Program initiated. Welcome back. Urgent messages: 17.');
+  root.setAttribute('aria-label', 'Program initiated. User remains anonymous. Welcome, user. Urgent messages: 17.');
   var cv = document.createElement('canvas'); cv.className = 'scr'; cv.setAttribute('aria-hidden', 'true');
   var ctx = cv.getContext('2d');
   var readBtn = document.createElement('button'); readBtn.className = 'read'; readBtn.type = 'button';
