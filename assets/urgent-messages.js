@@ -57,11 +57,11 @@ window.TWL_URGENT = {
     { q: 'The shared, resolvable world — what remains when every actor commits in the dark. Modeled directly: the commons of agreed reality as the thing under pressure.',
       src: '/substrate-attack/', from: 'The Substrate Attack' }
   ],
-  '/cost/': [
-    { q: 'The costs tabulated in the live instance are not projections. They were charged in the current term, to households that were not asked, through channels that exist so that they would be: a tax imposed without a vote and held unlawful; troops sent into states over their governors\' objection and ordered home by courts; a war continued after both chambers of Congress directed withdrawal; appropriations cancelled by letting the clock run; the press removed from the room until a court put it back in the building.',
-      src: '/cost/', from: 'The Real Cost' },
-    { q: 'On 3 November 2026 the households were asked. Their answer is the channel working, late; it does not reprice what was charged before it.',
-      src: '/cost/', from: 'The Real Cost' }
+  '/santas/': [
+    { q: 'The 2025 bill added $3.4T to deficits, delivered tax cuts first, and starts its Medicaid and SNAP cuts in January 2027, the same week Democrats take Congress.',
+      src: '/santas/', from: 'Two Santas' },
+    { q: 'Its second stage began early: a month before the midterms, the White House priced the other side\'s agenda at $355,000 per household.',
+      src: '/santas/', from: 'Two Santas' }
   ],
   '/cycles/': [
     { q: 'Two independent cycles make a torus; obfuscation is the work of keeping the second one from closing.',
