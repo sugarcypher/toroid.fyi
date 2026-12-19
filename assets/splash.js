@@ -5,7 +5,7 @@
  * A layer in front of the homepage, in the site's own palette and type: thin lines in the
  * five gate colours draw in from the top right and settle half off the left edge, a short
  * glitch, then Program initiated → Loading → User remains anonymous → Welcome, user, with
- * code showing through a few narrow windows, and finally the urgent-messages alert with
+ * code showing faintly through windows at two spots, and finally the urgent-messages alert with
  * READ NOW. It touches nothing behind it, holds the keyboard while open, and removes itself.
  *
  * Exposes window.TWL_SPLASH = { open } and fires 'twl-splash-done' on window.
@@ -104,7 +104,7 @@
     code.width = Math.ceil(W); code.height = Math.ceil(H);
     cctx.fillStyle = BG; cctx.fillRect(0, 0, code.width, code.height);
     initRain();
-    for (var k = 0; k < 160; k++) stepRain(0.05);   // already full when the first window opens
+    for (var k = 0; k < 400; k++) stepRain(0.05);   // already full when the first window opens
   }
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
 
@@ -161,40 +161,40 @@
     cctx.font = FS + 'px ui-monospace,Menlo,Consolas,"MS Gothic",monospace'; cctx.textBaseline = 'top';
   }
   function stepRain(dt) {
-    cctx.fillStyle = 'rgba(17,18,20,0.07)'; cctx.fillRect(0, 0, code.width, code.height);
+    cctx.fillStyle = 'rgba(17,18,20,0.03)'; cctx.fillRect(0, 0, code.width, code.height);
     for (var i = 0; i < drops.length; i++) {
       var y = Math.floor(drops[i]) * FS;
-      if (y >= 0) { cctx.fillStyle = Math.random() < 0.12 ? '#eef0f2' : (Math.random() < 0.35 ? '#7fd8e6' : '#b4b9be'); cctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * FS, y); }
-      drops[i] += dt * rnd(10, 22);
+      if (y >= 0) { cctx.fillStyle = Math.random() < 0.15 ? '#7fd8e6' : '#9aa0a6'; cctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * FS, y); }
+      drops[i] += dt * rnd(3, 7);
       if (y > code.height && Math.random() < 0.05) drops[i] = rnd(-10, 0);
     }
   }
-  var wins = [], nextWin = 0;
+  // two fixed spots, well off the words; each window fades in slowly, holds, and fades out
+  var wins = [], nextWin = 0, spot = 0;
+  function spots() {
+    if (W >= 700) return [{ x: 0.1, y: 0.58, w: 0.075, h: 0.27 }, { x: 0.82, y: 0.12, w: 0.075, h: 0.27 }];
+    return [{ x: 0.62, y: 0.07, w: 0.26, h: 0.16 }, { x: 0.12, y: 0.76, w: 0.26, h: 0.16 }];
+  }
   function drawWindows(tt, dt) {
-    if (tt < STEPS[0].t0 - 0.2 || tt > T_CODE_END + 1) { wins.length = 0; return; }
-    if (tt < T_CODE_END && tt >= nextWin && wins.length < 3) {
-      var w = Math.round(rnd(0.05, 0.1) * W), h = Math.round(rnd(0.16, 0.34) * H);
-      // keep them clear of the words in the middle: beside them on wide screens, above or below on narrow ones
-      var x, y;
-      if (W >= 700) { x = Math.random() < 0.5 ? rnd(0.1 * W, 0.22 * W) : rnd(0.78 * W - w, 0.92 * W - w); y = rnd(0.08 * H, 0.92 * H - h); }
-      else { w = Math.round(rnd(0.14, 0.24) * W); h = Math.round(rnd(0.12, 0.22) * H); x = rnd(0.3 * W, 0.92 * W - w); y = Math.random() < 0.5 ? rnd(0.06 * H, 0.36 * H - h) : rnd(0.64 * H, 0.94 * H - h); }
-      wins.push({ x: Math.round(x), y: Math.round(y), w: w, h: h, born: tt, life: rnd(1.2, 2.2) });
-      nextWin = tt + rnd(0.5, 1.0);
+    if (tt < STEPS[0].t0 - 0.2 || tt > T_CODE_END + 2) { wins.length = 0; return; }
+    if (tt < T_CODE_END && tt >= nextWin) {
+      wins.push({ i: spot, born: tt, life: 3.4 });
+      spot = (spot + 1) % 2; nextWin = tt + 1.8;
     }
     if (!wins.length) return;
     stepRain(dt);
+    var S = spots();
     for (var i = wins.length - 1; i >= 0; i--) {
       var o = wins[i], a = (tt - o.born) / o.life;
       if (a >= 1) { wins.splice(i, 1); continue; }
-      var open = a < 0.2 ? easeOut(a / 0.2) : a > 0.8 ? easeOut((1 - a) / 0.2) : 1;
-      var hh = Math.max(1, o.h * open), yy = o.y + (o.h - hh) / 2;
-      ctx.save(); ctx.globalAlpha = 0.85;
-      ctx.beginPath(); ctx.rect(o.x, yy, o.w, hh); ctx.clip();
-      ctx.drawImage(code, o.x, yy, o.w, hh, o.x, yy, o.w, hh);
+      var f = a < 0.3 ? a / 0.3 : a > 0.7 ? (1 - a) / 0.3 : 1;
+      f = f * f * (3 - 2 * f);
+      var sp = S[o.i], x = Math.round(sp.x * W), y = Math.round(sp.y * H), w = Math.round(sp.w * W), h = Math.round(sp.h * H);
+      ctx.save(); ctx.globalAlpha = 0.26 * f;
+      ctx.drawImage(code, x, y, w, h, x, y, w, h);
+      ctx.globalAlpha = 0.1 * f; ctx.strokeStyle = '#cfd3d7'; ctx.lineWidth = 1;
+      ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
       ctx.restore();
-      ctx.globalAlpha = 0.35 * open; ctx.strokeStyle = '#cfd3d7'; ctx.lineWidth = 1;
-      ctx.strokeRect(o.x + 0.5, yy + 0.5, o.w - 1, hh - 1);
-      ctx.globalAlpha = 1;
     }
   }
 
