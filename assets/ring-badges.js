@@ -5,7 +5,7 @@
  * Counts and messages come from /assets/urgent-messages.js (every message is a
  * verbatim quote with its source). Reads the ring through window.TWL_RING
  * (meshes, camera, state) and places a badge at each form's upper right once
- * the ring has spread. A badge opens a small panel with that form's messages;
+ * the ring has spread. A badge opens a small panel with that form's messages and then clears;
  * from there the visitor can read each one where it is said, or open the form.
  * Nothing in the ring's own motion changes. Without WebGL the counts sit beside
  * the fallback links.
@@ -16,6 +16,10 @@
   var DATA = window.TWL_URGENT || {};
   var count = function (href) { return (DATA[href] || []).length; };
 
+  // read state is shared with the splash (/assets/urgent-messages.js)
+  var RS = window.TWL_URGENT_READ || { isRead: function () { return false; }, markRead: function () {} };
+  var isRead = RS.isRead, markRead = RS.markRead;
+
   var css = document.createElement('style');
   css.textContent =
     '.twl-badge{position:fixed;left:0;top:0;z-index:19;box-sizing:border-box;min-width:23px;height:23px;padding:0 6px;margin:0;border:0;' +
@@ -24,6 +28,7 @@
       'box-shadow:0 0 0 2px #111214,0 2px 8px rgba(0,0,0,.6),0 0 14px rgba(255,26,26,.5);' +
       'transform:translate(-50%,-50%) scale(.2);transition:transform 420ms cubic-bezier(.3,1.7,.5,1),opacity 220ms linear}' +
     '.twl-badge.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}' +
+    '.twl-badge.read,.twl-badge.read.show{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.2)}' +
     '.twl-badge.show:hover,.twl-badge.show:focus-visible,.twl-badge.open{outline:none;transform:translate(-50%,-50%) scale(1.16);' +
       'box-shadow:0 0 0 2px #111214,0 0 0 4px #fff,0 0 18px rgba(255,26,26,.8)}' +
     '.twl-badge-inline{display:inline-block;min-width:18px;height:18px;padding:0 5px;margin-left:8px;border-radius:9px;' +
@@ -59,8 +64,11 @@
   // fallback (no WebGL): the links are plain text; add the count beside each
   var fb = document.querySelectorAll('#fallback a');
   for (var f = 0; f < fb.length; f++) {
-    var n0 = count(fb[f].getAttribute('href'));
-    if (n0) { var s0 = document.createElement('span'); s0.className = 'twl-badge-inline'; s0.textContent = n0; fb[f].appendChild(s0); }
+    var h0 = fb[f].getAttribute('href'), n0 = count(h0);
+    if (n0 && !isRead(h0)) {
+      var s0 = document.createElement('span'); s0.className = 'twl-badge-inline'; s0.textContent = n0; fb[f].appendChild(s0);
+      fb[f].addEventListener('click', (function (h) { return function () { markRead(h); }; })(h0));
+    }
   }
 
   var R = window.TWL_RING;
@@ -80,7 +88,7 @@
     panel = scrim = openItem = null;
     p.classList.remove('on'); sc.classList.remove('on');
     setTimeout(function () { p.remove(); sc.remove(); }, 200);
-    if (it) { it.el.classList.remove('open'); if (it.el.classList.contains('show')) it.el.focus({ preventScroll: true }); }
+    if (it) { it.el.classList.remove('open'); if (it.el.classList.contains('show') && !it.read) it.el.focus({ preventScroll: true }); }
     removeEventListener('keydown', onKey, true);
   }
   function onKey(e) { if (e.key === 'Escape') { e.stopImmediatePropagation(); close(); } }
@@ -125,13 +133,17 @@
   // ---- badges ----------------------------------------------------------------------------
   var items = [];
   function add(cfg, getMesh) {
-    var n = count(cfg.href); if (!n) return;
+    var n = count(cfg.href); if (!n || isRead(cfg.href)) return;
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'twl-badge'; b.textContent = n; b.tabIndex = -1;
     b.setAttribute('aria-label', n + (n === 1 ? ' urgent message' : ' urgent messages') + ' \u2014 ' + cfg.name);
     b.setAttribute('aria-haspopup', 'dialog');
     var it = { el: b, cfg: cfg, mesh: getMesh };
-    b.addEventListener('click', function (e) { e.stopPropagation(); open(it); });
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      open(it);
+      if (!it.read) { it.read = true; markRead(cfg.href); b.classList.add('read'); b.tabIndex = -1; }
+    });
     document.body.appendChild(b);
     items.push(it);
   }
@@ -146,7 +158,7 @@
       shown = on;
       if (!on) close();
       items.forEach(function (it, k) {
-        it.el.tabIndex = on ? 0 : -1;
+        it.el.tabIndex = on && !it.read ? 0 : -1;
         if (on) setTimeout(function () { if (shown) it.el.classList.add('show'); }, 60 * k);
         else it.el.classList.remove('show');
       });

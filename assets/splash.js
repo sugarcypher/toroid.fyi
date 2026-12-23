@@ -9,18 +9,20 @@
  * READ NOW. It touches nothing behind it, holds the keyboard while open, and removes itself.
  *
  * Exposes window.TWL_SPLASH = { open } and fires 'twl-splash-done' on window.
- * Skipped on a return to the surface within the same browser session.
+ * The alert counts the messages this visitor has not yet opened. It is skipped once none are left,
+ * and on a return to the surface within the same browser session.
  */
 (function () {
   'use strict';
 
   var returning = false;
   try { returning = sessionStorage.getItem('twl-visited') === '1'; } catch (e) {}
-  var api = window.TWL_SPLASH = { open: !returning };
-  if (returning) return;
+  // the count is what this visitor has left unread; with nothing left, the splash doesn't play
+  var TOTAL = window.TWL_URGENT_READ ? window.TWL_URGENT_READ.unread() : (window.TWL_URGENT_TOTAL || 0);
+  var api = window.TWL_SPLASH = { open: !returning && TOTAL > 0 };
+  if (!api.open) return;
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var TOTAL = window.TWL_URGENT_TOTAL || 0;               // counted from /assets/urgent-messages.js
 
   // the site's palette: the five gate colours, metal, and the background
   var BG = '#111214';
