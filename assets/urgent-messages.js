@@ -73,3 +73,24 @@ window.TWL_URGENT = {
   ]
 };
 window.TWL_URGENT_TOTAL = Object.keys(window.TWL_URGENT).reduce(function (n, k) { return n + window.TWL_URGENT[k].length; }, 0);
+
+// What this visitor has already opened, kept only in their own browser (local storage, never sent).
+// Each gate is remembered against a fingerprint of its messages, so new or changed messages count as unread again.
+window.TWL_URGENT_READ = (function () {
+  var KEY = 'twl-urgent-read', DATA = window.TWL_URGENT, read = {};
+  try { read = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { read = {}; }
+  function sig(href) {
+    var t = JSON.stringify(DATA[href] || []), h = 0;
+    for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
+    return String(h);
+  }
+  function isRead(href) { return read[href] === sig(href); }
+  function markRead(href) {
+    read[href] = sig(href);
+    try { localStorage.setItem(KEY, JSON.stringify(read)); } catch (e) {}
+  }
+  function unread() {
+    return Object.keys(DATA).reduce(function (n, k) { return n + (isRead(k) ? 0 : DATA[k].length); }, 0);
+  }
+  return { isRead: isRead, markRead: markRead, unread: unread };
+})();

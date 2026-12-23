@@ -16,20 +16,9 @@
   var DATA = window.TWL_URGENT || {};
   var count = function (href) { return (DATA[href] || []).length; };
 
-  // A badge clears once clicked and stays cleared in this browser (local storage, never sent).
-  // Each gate is remembered against a fingerprint of its messages, so new messages bring its badge back.
-  var READ_KEY = 'twl-urgent-read', read = {};
-  try { read = JSON.parse(localStorage.getItem(READ_KEY) || '{}') || {}; } catch (e) { read = {}; }
-  function sig(href) {
-    var t = JSON.stringify(DATA[href] || []), h = 0;
-    for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
-    return String(h);
-  }
-  var isRead = function (href) { return read[href] === sig(href); };
-  function markRead(href) {
-    read[href] = sig(href);
-    try { localStorage.setItem(READ_KEY, JSON.stringify(read)); } catch (e) {}
-  }
+  // read state is shared with the splash (/assets/urgent-messages.js)
+  var RS = window.TWL_URGENT_READ || { isRead: function () { return false; }, markRead: function () {} };
+  var isRead = RS.isRead, markRead = RS.markRead;
 
   var css = document.createElement('style');
   css.textContent =
